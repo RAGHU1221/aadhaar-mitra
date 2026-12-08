@@ -1,0 +1,22 @@
+name: aadhaar_mitra
+description: Aadhaar documents helper, center finder and automatic query answers (UIDAI list).
+publish_to: "none"
+version: 0.2.0+2
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/aadhaar_docs.json
+    - assets/data/centers.json
