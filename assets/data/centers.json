@@ -1,0 +1,38 @@
+{
+ "note": "SAMPLE DATA. Replace with real centers (match UIDAI's official locator). Set \"sample\" to false or remove it for real entries. days: 1=Mon ... 7=Sun. phone is optional.",
+ "centers": [
+  {
+   "id": "sample-1", "sample": true,
+   "name": {"en": "Sample Center: Taluk Office", "ta": "மாதிரி மையம்: தாலுகா அலுவலகம்"},
+   "district": {"en": "Chengalpattu", "ta": "செங்கல்பட்டு"},
+   "taluk": {"en": "Chengalpattu", "ta": "செங்கல்பட்டு"},
+   "address": {"en": "Taluk Office Road, Chengalpattu", "ta": "தாலுகா அலுவலக சாலை, செங்கல்பட்டு"},
+   "lat": 12.6819, "lng": 79.9888,
+   "days": [1, 2, 3, 4, 5, 6],
+   "hours": {"open": "10:00", "close": "17:00"},
+   "services": ["enrolment", "update", "biometric"]
+  },
+  {
+   "id": "sample-2", "sample": true,
+   "name": {"en": "Sample Center: Post Office", "ta": "மாதிரி மையம்: அஞ்சல் அலுவலகம்"},
+   "district": {"en": "Chengalpattu", "ta": "செங்கல்பட்டு"},
+   "taluk": {"en": "Chengalpattu", "ta": "செங்கல்பட்டு"},
+   "address": {"en": "Main Post Office, Chengalpattu", "ta": "தலைமை அஞ்சல் அலுவலகம், செங்கல்பட்டு"},
+   "lat": 12.6905, "lng": 79.9760,
+   "days": [1, 2, 3, 4, 5],
+   "hours": {"open": "09:00", "close": "16:00"},
+   "services": ["enrolment", "update"]
+  },
+  {
+   "id": "sample-3", "sample": true,
+   "name": {"en": "Sample Center: Collectorate", "ta": "மாதிரி மையம்: ஆட்சியர் அலுவலகம்"},
+   "district": {"en": "Kancheepuram", "ta": "காஞ்சிபுரம்"},
+   "taluk": {"en": "Kancheepuram", "ta": "காஞ்சிபுரம்"},
+   "address": {"en": "Collectorate, Kancheepuram", "ta": "ஆட்சியர் அலுவலகம், காஞ்சிபுரம்"},
+   "lat": 12.8342, "lng": 79.7036,
+   "days": [1, 2, 3, 4, 5, 6],
+   "hours": {"open": "10:00", "close": "17:30"},
+   "services": ["enrolment", "update", "biometric"]
+  }
+ ]
+}
