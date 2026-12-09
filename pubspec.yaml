@@ -1,7 +1,7 @@
 name: aadhaar_mitra
 description: Aadhaar documents helper, center finder and automatic query answers (UIDAI list).
 publish_to: "none"
-version: 0.3.0+3
+version: 0.4.0+4
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -16,9 +16,19 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.14.1
 
 flutter:
   uses-material-design: true
   assets:
     - assets/data/aadhaar_docs.json
     - assets/data/centers.json
+
+# App icon: original brass medallion (generated into the Android mipmaps by CI)
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#5A3519"
+  adaptive_icon_foreground: "assets/icon/icon_fg.png"
+  min_sdk_android: 21

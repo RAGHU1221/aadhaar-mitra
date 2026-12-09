@@ -23,3 +23,9 @@ The release APK is signed with the debug key: fine for testing and sideloading, 
 ## Data you maintain
 - `assets/data/aadhaar_docs.json`: documents, rules, keywords (generated from the UIDAI PDF; edit when UIDAI changes the list).
 - `assets/data/centers.json`: **sample data**. Replace with real centers (match UIDAI's official center locator). Remove `"sample": true` on real entries.
+
+## App icon and logo
+The icon and loading animation use an original brass medallion. The official Aadhaar logo is **not** used:
+UIDAI allows it only with prior written permission, and this is an unofficial app. Icon files are in
+`assets/icon/` (`icon.png`, `icon_fg.png`, `playstore_512.png`); CI turns them into the Android icons with
+`dart run flutter_launcher_icons`. To test locally run the same command after `flutter pub get`.

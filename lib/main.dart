@@ -5,13 +5,12 @@ import 'centers_screen.dart';
 import 'documents_screen.dart';
 import 'query_engine.dart';
 import 'query_screen.dart';
+import 'splash.dart';
 import 'ui.dart';
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  final docs = await rootBundle.loadString('assets/data/aadhaar_docs.json');
-  final centers = await rootBundle.loadString('assets/data/centers.json');
-  runApp(MitraApp(QueryEngine.fromJson(docs), CenterBook.fromJson(centers)));
+  runApp(const MitraApp());
 }
 
 /// Same soft, springy scrolling on every phone.
@@ -23,9 +22,7 @@ class _SoftScroll extends MaterialScrollBehavior {
 }
 
 class MitraApp extends StatelessWidget {
-  final QueryEngine engine;
-  final CenterBook book;
-  const MitraApp(this.engine, this.book, {super.key});
+  const MitraApp({super.key});
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -36,8 +33,62 @@ class MitraApp extends StatelessWidget {
             useMaterial3: true,
             scaffoldBackgroundColor: kPaper,
             colorSchemeSeed: kLeatherTop),
-        home: Shell(engine, book),
+        home: const Boot(),
       );
+}
+
+/// Shows the animated splash while the data files load, then fades into the app.
+class Boot extends StatefulWidget {
+  const Boot({super.key});
+
+  @override
+  State<Boot> createState() => _BootState();
+}
+
+class _BootState extends State<Boot> {
+  Widget? _shell;
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final started = DateTime.now();
+    try {
+      final docs = await rootBundle.loadString('assets/data/aadhaar_docs.json');
+      final centers = await rootBundle.loadString('assets/data/centers.json');
+      final engine = QueryEngine.fromJson(docs);
+      final book = CenterBook.fromJson(centers);
+      final reduce = WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations;
+      final left = (reduce ? 400 : 2400) - DateTime.now().difference(started).inMilliseconds;
+      if (left > 0) await Future<void>.delayed(Duration(milliseconds: left));
+      if (!mounted) return;
+      setState(() => _shell = Shell(engine, book, key: const ValueKey('shell')));
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_error != null) {
+      return Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text('Could not load the app data.\n$_error', textAlign: TextAlign.center),
+          ),
+        ),
+      );
+    }
+    return AnimatedSwitcher(
+      duration: ms(context, 600),
+      child: _shell ?? const SplashScreen(key: ValueKey('splash')),
+    );
+  }
 }
 
 class Shell extends StatefulWidget {
