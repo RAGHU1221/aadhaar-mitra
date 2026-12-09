@@ -1,0 +1,1654 @@
+{
+ "source": "UIDAI - List of Acceptable Documents for Enrolment and Update (PDF supplied by ASK)",
+ "cols": [
+  {
+   "en": "Proof of Identity (name + photo)",
+   "ta": "அடையாளச் சான்று (பெயர் + புகைப்படம்)"
+  },
+  {
+   "en": "Proof of Address",
+   "ta": "முகவரிச் சான்று"
+  },
+  {
+   "en": "Proof of Relationship (with Head of Family)",
+   "ta": "உறவுச் சான்று (குடும்பத் தலைவருடன்)"
+  },
+  {
+   "en": "Proof of Date of Birth",
+   "ta": "பிறந்த தேதிச் சான்று"
+  }
+ ],
+ "listLabels": {
+  "update": {
+   "en": "Aadhaar update",
+   "ta": "ஆதார் திருத்தம்"
+  },
+  "enrol_18": {
+   "en": "new enrolment (18+)",
+   "ta": "புதிய சேர்க்கை (18+)"
+  },
+  "enrol_5_17": {
+   "en": "new enrolment (5 to 17)",
+   "ta": "புதிய சேர்க்கை (5-17)"
+  },
+  "enrol_u5": {
+   "en": "new enrolment (below 5)",
+   "ta": "புதிய சேர்க்கை (5-க்குக் கீழ்)"
+  }
+ },
+ "docs": {
+  "passport": {
+   "en": "Valid Indian Passport",
+   "ta": "செல்லுபடியாகும் இந்திய பாஸ்போர்ட்",
+   "a": [
+    "passport",
+    "பாஸ்போர்ட்"
+   ]
+  },
+  "ration": {
+   "en": "Ration / PDS photo card / e-Ration card",
+   "ta": "புகைப்படத்துடன் ரேஷன் / PDS அட்டை / இ-ரேஷன் அட்டை",
+   "a": [
+    "ration",
+    "ரேஷன்",
+    "pds"
+   ]
+  },
+  "voter": {
+   "en": "Voter ID / e-Voter ID",
+   "ta": "வாக்காளர் அடையாள அட்டை / இ-வாக்காளர் அட்டை",
+   "a": [
+    "voter id",
+    "voter card",
+    "வாக்காளர்"
+   ],
+   "n": {
+    "en": "Details must be visible online on the Election Commission / Chief Electoral Officer website.",
+    "ta": "தேர்தல் ஆணையம் / தலைமைத் தேர்தல் அதிகாரி இணையதளத்தில் விவரங்கள் காணக்கூடியதாக இருக்க வேண்டும்."
+   }
+  },
+  "dl": {
+   "en": "Driving licence",
+   "ta": "ஓட்டுநர் உரிமம்",
+   "a": [
+    "driving licen",
+    "driving licence",
+    "licence",
+    "license",
+    "ஓட்டுநர் உரிமம்",
+    "லைசென்ஸ்"
+   ]
+  },
+  "service_id": {
+   "en": "Service photo ID card",
+   "ta": "அரசுப் பணி புகைப்பட அடையாள அட்டை",
+   "a": [
+    "service photo"
+   ],
+   "n": {
+    "en": "Issued by Central/State Government, PSU, regulatory or statutory body.",
+    "ta": "மத்திய/மாநில அரசு, பொதுத்துறை, ஒழுங்குமுறை அல்லது சட்டப்பூர்வ அமைப்பு வழங்கியது."
+   }
+  },
+  "pensioner": {
+   "en": "Pensioner photo ID / Freedom Fighter photo ID / Pension Payment Order",
+   "ta": "ஓய்வூதியர் புகைப்பட அட்டை / சுதந்திரப் போராட்ட வீரர் அட்டை / ஓய்வூதிய ஆணை",
+   "a": [
+    "pension",
+    "ஓய்வூதிய"
+   ],
+   "n": {
+    "en": "Issued by Central/State Government, PSU, regulatory or statutory body.",
+    "ta": "மத்திய/மாநில அரசு, பொதுத்துறை, ஒழுங்குமுறை அல்லது சட்டப்பூர்வ அமைப்பு வழங்கியது."
+   }
+  },
+  "kisan": {
+   "en": "Kisan photo passbook",
+   "ta": "விவசாயி புகைப்பட பாஸ்புக்",
+   "a": [
+    "kisan",
+    "கிசான்"
+   ]
+  },
+  "cghs": {
+   "en": "CGHS / ECHS / ESIC / Medi-Claim card",
+   "ta": "CGHS / ECHS / ESIC / மருத்துவக் காப்பீட்டு அட்டை",
+   "a": [
+    "cghs",
+    "echs",
+    "esic",
+    "mediclaim",
+    "medi-claim"
+   ],
+   "n": {
+    "en": "Issued by Central/State Government or PSU.",
+    "ta": "மத்திய/மாநில அரசு அல்லது பொதுத்துறை வழங்கியது."
+   }
+  },
+  "shelter_cert": {
+   "en": "Disability shelter-home certificate",
+   "ta": "ஊனமுற்றோர் காப்பகச் சான்றிதழ்",
+   "n": {
+    "en": "UIDAI format, jointly signed and stamped by the Head of Shelter Home (RPwD Act 2016) and the District Social Welfare Officer.",
+    "ta": "UIDAI வடிவம்; காப்பகத் தலைவர் மற்றும் மாவட்ட சமூக நல அலுவலர் இணைந்து கையொப்பமிட்டு முத்திரையிட்டது."
+   },
+   "sp": true
+  },
+  "mgnrega": {
+   "en": "MGNREGA / NREGS Job Card and Domicile Certificate",
+   "ta": "100 நாள் வேலை அட்டை (MGNREGA) மற்றும் இருப்பிடச் சான்றிதழ்",
+   "a": [
+    "mgnrega",
+    "nrega",
+    "job card",
+    "100 days",
+    "100 நாள்",
+    "வேலை அட்டை"
+   ],
+   "n": {
+    "en": "Domicile Certificate issued by State Government.",
+    "ta": "மாநில அரசு வழங்கிய இருப்பிடச் சான்றிதழ்."
+   }
+  },
+  "marriage_cert": {
+   "en": "Marriage Certificate",
+   "ta": "திருமணச் சான்றிதழ்",
+   "a": [
+    "marriage certificate",
+    "marriage cert",
+    "திருமணச் சான்றிதழ்",
+    "திருமண சான்றிதழ்"
+   ],
+   "n": {
+    "en": "Issued by Central/State Government. With or without photo; if without photo, also bring a photo ID with your old name.",
+    "ta": "மத்திய/மாநில அரசு வழங்கியது. புகைப்படத்துடன் அல்லது இல்லாமல்; புகைப்படம் இல்லையெனில் பழைய பெயருடன் கூடிய புகைப்பட அடையாளமும் தேவை."
+   }
+  },
+  "divorce": {
+   "en": "Divorce Decree (family court)",
+   "ta": "குடும்ப நல நீதிமன்ற விவாகரத்து ஆணை",
+   "a": [
+    "divorce",
+    "விவாகரத்து"
+   ],
+   "n": {
+    "en": "If it has no photo, also bring a photo ID with your old name.",
+    "ta": "புகைப்படம் இல்லையெனில் பழைய பெயருடன் கூடிய புகைப்பட அடையாளமும் தேவை."
+   }
+  },
+  "caste_cert": {
+   "en": "ST / SC / OBC (community) certificate",
+   "ta": "பழங்குடி / பட்டியலின / பிற்படுத்தப்பட்டோர் (சமூக) சான்றிதழ்",
+   "a": [
+    "community certificate",
+    "caste certificate",
+    "obc certificate",
+    "சாதிச் சான்றிதழ்",
+    "சாதி சான்றிதழ்",
+    "சமூகச் சான்றிதழ்",
+    "சமூக சான்றிதழ்"
+   ],
+   "n": {
+    "en": "Issued by Central/State Government.",
+    "ta": "மத்திய/மாநில அரசு வழங்கியது."
+   }
+  },
+  "domicile": {
+   "en": "Domicile Certificate",
+   "ta": "இருப்பிடச் சான்றிதழ்",
+   "a": [
+    "domicile",
+    "nativity",
+    "இருப்பிடச் சான்று",
+    "நேட்டிவிட்டி"
+   ],
+   "n": {
+    "en": "Issued by State Government.",
+    "ta": "மாநில அரசு வழங்கியது."
+   }
+  },
+  "marksheet": {
+   "en": "Mark-sheet / certificate (Board, university)",
+   "ta": "மதிப்பெண் சான்றிதழ் (வாரியம் / பல்கலைக்கழகம்)",
+   "a": [
+    "marksheet",
+    "mark sheet",
+    "sslc",
+    "hsc",
+    "மதிப்பெண்"
+   ],
+   "n": {
+    "en": "Issued by a recognised Board, university or higher education institution set up by a Central/State Act.",
+    "ta": "அங்கீகரிக்கப்பட்ட கல்வி வாரியம், பல்கலைக்கழகம் அல்லது மத்திய/மாநிலச் சட்டத்தால் உருவான உயர்கல்வி நிறுவனம் வழங்கியது."
+   }
+  },
+  "bank_passbook": {
+   "en": "Bank / Post Office passbook with photo",
+   "ta": "புகைப்படத்துடன் வங்கி / அஞ்சலக பாஸ்புக்",
+   "a": [
+    "passbook",
+    "pass book",
+    "பாஸ்புக்"
+   ],
+   "n": {
+    "en": "Scheduled commercial / State cooperative bank passbook with your name and photo, cross-stamped with the bank seal and signed by a bank official; or Post Office Savings passbook with stamp and signature.",
+    "ta": "உங்கள் பெயர் மற்றும் புகைப்படத்துடன், வங்கி முத்திரை மற்றும் அதிகாரி கையொப்பத்துடன் கூடிய வங்கி பாஸ்புக்; அல்லது முத்திரை, கையொப்பத்துடன் கூடிய அஞ்சலக சேமிப்பு பாஸ்புக்."
+   }
+  },
+  "bank_stmt": {
+   "en": "Bank / credit card / Post Office statement",
+   "ta": "வங்கி / கிரெடிட் கார்டு / அஞ்சலக கணக்கு அறிக்கை",
+   "a": [
+    "bank statement",
+    "statement",
+    "வங்கி அறிக்கை"
+   ],
+   "n": {
+    "en": "With bank stamp and signature of the issuing official; not older than 3 months.",
+    "ta": "வங்கி முத்திரை மற்றும் அதிகாரி கையொப்பத்துடன்; 3 மாதத்திற்கு மேல் பழையதாக இருக்கக்கூடாது."
+   }
+  },
+  "third_gender": {
+   "en": "Third gender / Transgender ID card or certificate",
+   "ta": "மூன்றாம் பாலினம் / திருநங்கை அடையாள அட்டை / சான்றிதழ்",
+   "a": [
+    "transgender",
+    "third gender",
+    "திருநங்கை"
+   ],
+   "n": {
+    "en": "Issued under the Transgender Persons (Protection of Rights) Act, 2019. Also accepted for gender and full-name change.",
+    "ta": "திருநங்கையர் (உரிமைப் பாதுகாப்பு) சட்டம், 2019-ன் கீழ் வழங்கப்பட்டது. பாலினம் மற்றும் முழுப்பெயர் மாற்றத்திற்கும் ஏற்கப்படும்."
+   }
+  },
+  "gazette": {
+   "en": "Gazette notification",
+   "ta": "அரசிதழ் (Gazette) அறிவிப்பு",
+   "a": [
+    "gazette",
+    "அரசிதழ்"
+   ],
+   "n": {
+    "en": "For change in first name or full name.",
+    "ta": "முதல் பெயர் அல்லது முழுப் பெயர் மாற்றத்திற்கு."
+   }
+  },
+  "cert_mp": {
+   "en": "Certificate by MP / MLA / MLC / Municipal Councillor",
+   "ta": "எம்.பி. / எம்.எல்.ஏ. / எம்.எல்.சி. / நகராட்சி உறுப்பினர் சான்றிதழ்",
+   "n": {
+    "en": "UIDAI standard certificate format; valid for 3 months.",
+    "ta": "UIDAI நிலையான வடிவச் சான்றிதழ்; 3 மாதம் செல்லும்."
+   }
+  },
+  "cert_gazA": {
+   "en": "Certificate by Gazetted Officer Group A / EPFO officer",
+   "ta": "அரசிதழ் பதிவு பெற்ற குரூப் A அதிகாரி / EPFO அதிகாரி சான்றிதழ்",
+   "n": {
+    "en": "UIDAI standard certificate format; valid for 3 months.",
+    "ta": "UIDAI நிலையான வடிவச் சான்றிதழ்; 3 மாதம் செல்லும்."
+   }
+  },
+  "cert_tehsildar": {
+   "en": "Certificate by Tehsildar / Gazetted Officer Group B",
+   "ta": "தாசில்தார் / குரூப் B அதிகாரி சான்றிதழ்",
+   "a": [
+    "tehsildar",
+    "thasildar",
+    "தாசில்தார்"
+   ],
+   "n": {
+    "en": "UIDAI standard certificate format; valid for 3 months.",
+    "ta": "UIDAI நிலையான வடிவச் சான்றிதழ்; 3 மாதம் செல்லும்."
+   }
+  },
+  "cert_naco": {
+   "en": "Certificate by NACO / State Health Dept / AIDS Control Society officer",
+   "ta": "NACO / மாநில சுகாதாரத் துறை / எய்ட்ஸ் கட்டுப்பாட்டு சங்க அதிகாரி சான்றிதழ்",
+   "n": {
+    "en": "UIDAI standard certificate format; valid for 3 months.",
+    "ta": "UIDAI நிலையான வடிவச் சான்றிதழ்; 3 மாதம் செல்லும்."
+   },
+   "sp": true
+  },
+  "cert_dcpo": {
+   "en": "District Child Protection Officer (DCPO) certificate",
+   "ta": "மாவட்ட குழந்தை பாதுகாப்பு அலுவலர் (DCPO) சான்றிதழ்",
+   "n": {
+    "en": "UIDAI format, with the CCI placement order (Form 18). Only for children in Child Care Institutions.",
+    "ta": "UIDAI வடிவம்; குழந்தைகள் காப்பக அனுமதி ஆணையுடன் (படிவம் 18). குழந்தைகள் காப்பகத்தில் உள்ள குழந்தைகளுக்கு மட்டும்."
+   },
+   "sp": true
+  },
+  "cert_school": {
+   "en": "Certificate by Head of a recognised educational institution",
+   "ta": "அங்கீகரிக்கப்பட்ட கல்வி நிறுவனத் தலைவர் சான்றிதழ்",
+   "n": {
+    "en": "UIDAI format; only for students of that institution; valid for 3 months.",
+    "ta": "UIDAI வடிவம்; அந்த நிறுவன மாணவர்களுக்கு மட்டும்; 3 மாதம் செல்லும்."
+   }
+  },
+  "cert_panchayat": {
+   "en": "Certificate by Village Panchayat Head / Secretary / Village Revenue Officer",
+   "ta": "ஊராட்சித் தலைவர் / செயலாளர் / கிராம நிர்வாக அலுவலர் சான்றிதழ்",
+   "a": [
+    "panchayat",
+    "village administrative",
+    "கிராம நிர்வாக",
+    "ஊராட்சி"
+   ],
+   "n": {
+    "en": "UIDAI format; rural areas only; valid for 3 months.",
+    "ta": "UIDAI வடிவம்; கிராமப்புறங்களுக்கு மட்டும்; 3 மாதம் செல்லும்."
+   }
+  },
+  "electricity": {
+   "en": "Electricity bill",
+   "ta": "மின் கட்டண ரசீது",
+   "a": [
+    "electricity bill",
+    "eb bill",
+    "current bill",
+    "tneb",
+    "மின் கட்டண",
+    "மின்சார பில்"
+   ],
+   "n": {
+    "en": "Pre-paid or post-paid; not older than 3 months.",
+    "ta": "முன்கட்டண அல்லது பின்கட்டண; 3 மாதத்திற்கு மேல் பழையதாக இருக்கக்கூடாது."
+   }
+  },
+  "water": {
+   "en": "Water bill",
+   "ta": "குடிநீர் / தண்ணீர் கட்டண ரசீது",
+   "a": [
+    "water bill",
+    "தண்ணீர் பில்"
+   ],
+   "n": {
+    "en": "Not older than 3 months.",
+    "ta": "3 மாதத்திற்கு மேல் பழையதாக இருக்கக்கூடாது."
+   }
+  },
+  "telephone": {
+   "en": "Telephone / post-paid mobile / broadband bill",
+   "ta": "தொலைபேசி / போஸ்ட்பெய்டு மொபைல் / பிராட்பேண்ட் பில்",
+   "a": [
+    "telephone bill",
+    "landline",
+    "broadband",
+    "postpaid",
+    "post-paid",
+    "phone bill",
+    "mobile bill"
+   ],
+   "n": {
+    "en": "Not older than 3 months.",
+    "ta": "3 மாதத்திற்கு மேல் பழையதாக இருக்கக்கூடாது."
+   }
+  },
+  "property_tax": {
+   "en": "Property tax receipt",
+   "ta": "சொத்து வரி ரசீது",
+   "a": [
+    "property tax",
+    "சொத்து வரி"
+   ],
+   "n": {
+    "en": "Not older than 1 year.",
+    "ta": "1 ஆண்டுக்கு மேல் பழையதாக இருக்கக்கூடாது."
+   }
+  },
+  "sale_rent": {
+   "en": "Sale agreement / gift deed / rent or lease agreement",
+   "ta": "கிரைய ஆவணம் / தான பத்திரம் / வாடகை அல்லது குத்தகை ஒப்பந்தம்",
+   "a": [
+    "rent agreement",
+    "rental agreement",
+    "lease",
+    "sale deed",
+    "gift deed",
+    "வாடகை ஒப்பந்தம்",
+    "பத்திரம்"
+   ],
+   "n": {
+    "en": "Registered sale agreement or gift deed; or registered/unregistered rent, lease or leave-and-licence agreement.",
+    "ta": "பதிவு செய்யப்பட்ட கிரைய ஆவணம் அல்லது தான பத்திரம்; அல்லது பதிவு செய்த/செய்யாத வாடகை, குத்தகை ஒப்பந்தம்."
+   }
+  },
+  "gas": {
+   "en": "Gas bill",
+   "ta": "எரிவாயு கட்டண ரசீது",
+   "a": [
+    "gas bill",
+    "lpg",
+    "எரிவாயு"
+   ],
+   "n": {
+    "en": "Not older than 3 months.",
+    "ta": "3 மாதத்திற்கு மேல் பழையதாக இருக்கக்கூடாது."
+   }
+  },
+  "allotment": {
+   "en": "Government accommodation allotment letter",
+   "ta": "அரசு குடியிருப்பு ஒதுக்கீட்டுக் கடிதம்",
+   "n": {
+    "en": "Issued by Central/State Government, PSU, regulatory or statutory body; not older than 1 year.",
+    "ta": "மத்திய/மாநில அரசு, பொதுத்துறை அல்லது சட்டப்பூர்வ அமைப்பு வழங்கியது; 1 ஆண்டுக்கு மேல் பழையதாக இருக்கக்கூடாது."
+   }
+  },
+  "insurance": {
+   "en": "Life or medical insurance policy",
+   "ta": "ஆயுள் / மருத்துவ காப்பீட்டு பாலிசி",
+   "a": [
+    "insurance",
+    "காப்பீடு"
+   ],
+   "n": {
+    "en": "Valid up to 1 year from the date of issue.",
+    "ta": "வழங்கிய தேதியிலிருந்து 1 ஆண்டு வரை செல்லுபடியாகும்."
+   }
+  },
+  "birth_cert": {
+   "en": "Birth Certificate",
+   "ta": "பிறப்புச் சான்றிதழ்",
+   "a": [
+    "birth certificate",
+    "birth cert",
+    "பிறப்புச் சான்றிதழ்",
+    "பிறப்பு சான்றிதழ்"
+   ],
+   "n": {
+    "en": "Issued under the Registration of Births and Deaths Act, 1969.",
+    "ta": "பிறப்பு மற்றும் இறப்புப் பதிவுச் சட்டம், 1969-ன் கீழ் வழங்கப்பட்டது."
+   }
+  },
+  "pid": {
+   "en": "Prisoner Induction Document",
+   "ta": "சிறைவாசி சேர்க்கை ஆவணம்",
+   "a": [
+    "prisoner"
+   ],
+   "n": {
+    "en": "Issued by a prison officer with signature and seal.",
+    "ta": "சிறை அதிகாரியின் கையொப்பம் மற்றும் முத்திரையுடன்."
+   },
+   "sp": true
+  },
+  "self_decl": {
+   "en": "Self-declaration from Head of Family (HoF)",
+   "ta": "குடும்பத் தலைவரின் சுய உறுதிமொழி",
+   "a": [
+    "self declaration",
+    "self-declaration",
+    "சுய உறுதி"
+   ],
+   "n": {
+    "en": "From an immediate family member living at the same address; only for borrowing the HoF's address in an address update. Valid for 3 months.",
+    "ta": "அதே முகவரியில் வசிக்கும் நெருங்கிய குடும்ப உறுப்பினரிடமிருந்து; முகவரி மாற்றத்தில் HoF முகவரியைப் பயன்படுத்த மட்டும். 3 மாதம் செல்லும்."
+   },
+   "sp": true
+  },
+  "guardianship": {
+   "en": "Legal guardianship document",
+   "ta": "சட்டப்பூர்வ பாதுகாவலர் ஆவணம்",
+   "a": [
+    "guardianship"
+   ],
+   "n": {
+    "en": "Issued by a Central/State authority or a court under the Guardians and Wards Act 1890, National Trust Act 1999 or RPwD Act 2016.",
+    "ta": "பாதுகாவலர் மற்றும் பாதுகாக்கப்படுவோர் சட்டம் 1890, தேசிய அறக்கட்டளைச் சட்டம் 1999 அல்லது RPwD சட்டம் 2016-ன் கீழ் மத்திய/மாநில அதிகாரி அல்லது நீதிமன்றம் வழங்கியது."
+   },
+   "sp": true
+  }
+ },
+ "notes": {
+  "nri": {
+   "en": "Only for NRIs.",
+   "ta": "NRI-களுக்கு மட்டும்."
+  },
+  "guard18": {
+   "en": "For an adult who has a legal guardian (Head of Family route).",
+   "ta": "சட்டப்பூர்வ பாதுகாவலர் உள்ள வயது வந்தவருக்கு (குடும்பத் தலைவர் வழி)."
+  }
+ },
+ "lists": {
+  "update": [
+   [
+    "passport",
+    "1111"
+   ],
+   [
+    "ration",
+    "1110"
+   ],
+   [
+    "voter",
+    "1100"
+   ],
+   [
+    "dl",
+    "1000"
+   ],
+   [
+    "service_id",
+    "1101"
+   ],
+   [
+    "pensioner",
+    "1111"
+   ],
+   [
+    "kisan",
+    "1100"
+   ],
+   [
+    "cghs",
+    "1000"
+   ],
+   [
+    "shelter_cert",
+    "1100"
+   ],
+   [
+    "mgnrega",
+    "1110"
+   ],
+   [
+    "marriage_cert",
+    "1110"
+   ],
+   [
+    "divorce",
+    "1000"
+   ],
+   [
+    "caste_cert",
+    "1110"
+   ],
+   [
+    "marksheet",
+    "1011"
+   ],
+   [
+    "bank_passbook",
+    "0100"
+   ],
+   [
+    "bank_stmt",
+    "0100"
+   ],
+   [
+    "third_gender",
+    "1111"
+   ],
+   [
+    "gazette",
+    "1000"
+   ],
+   [
+    "cert_mp",
+    "0100"
+   ],
+   [
+    "cert_gazA",
+    "0100"
+   ],
+   [
+    "cert_tehsildar",
+    "0100"
+   ],
+   [
+    "cert_naco",
+    "1100"
+   ],
+   [
+    "cert_dcpo",
+    "1100"
+   ],
+   [
+    "cert_school",
+    "0100"
+   ],
+   [
+    "cert_panchayat",
+    "0100"
+   ],
+   [
+    "electricity",
+    "0100"
+   ],
+   [
+    "water",
+    "0100"
+   ],
+   [
+    "telephone",
+    "0100"
+   ],
+   [
+    "property_tax",
+    "0100"
+   ],
+   [
+    "sale_rent",
+    "0100"
+   ],
+   [
+    "gas",
+    "0100"
+   ],
+   [
+    "allotment",
+    "0100"
+   ],
+   [
+    "insurance",
+    "0100"
+   ],
+   [
+    "birth_cert",
+    "0011"
+   ],
+   [
+    "pid",
+    "1100"
+   ],
+   [
+    "self_decl",
+    "0010"
+   ],
+   [
+    "guardianship",
+    "0010"
+   ]
+  ],
+  "enrol_18": [
+   [
+    "passport",
+    "1101"
+   ],
+   [
+    "ration",
+    "1100"
+   ],
+   [
+    "voter",
+    "1100"
+   ],
+   [
+    "dl",
+    "1000"
+   ],
+   [
+    "service_id",
+    "1101"
+   ],
+   [
+    "pensioner",
+    "1101"
+   ],
+   [
+    "cghs",
+    "1000"
+   ],
+   [
+    "shelter_cert",
+    "1100"
+   ],
+   [
+    "mgnrega",
+    "1100"
+   ],
+   [
+    "caste_cert",
+    "1100"
+   ],
+   [
+    "marksheet",
+    "1001"
+   ],
+   [
+    "third_gender",
+    "1101"
+   ],
+   [
+    "cert_mp",
+    "0100"
+   ],
+   [
+    "cert_gazA",
+    "0100"
+   ],
+   [
+    "cert_tehsildar",
+    "0100"
+   ],
+   [
+    "cert_naco",
+    "1100"
+   ],
+   [
+    "cert_school",
+    "0100"
+   ],
+   [
+    "cert_panchayat",
+    "0100"
+   ],
+   [
+    "electricity",
+    "0100"
+   ],
+   [
+    "water",
+    "0100"
+   ],
+   [
+    "telephone",
+    "0100"
+   ],
+   [
+    "sale_rent",
+    "0100"
+   ],
+   [
+    "gas",
+    "0100"
+   ],
+   [
+    "allotment",
+    "0100"
+   ],
+   [
+    "insurance",
+    "0100"
+   ],
+   [
+    "birth_cert",
+    "0001"
+   ],
+   [
+    "pid",
+    "1100"
+   ],
+   [
+    "guardianship",
+    "0010",
+    "guard18"
+   ]
+  ],
+  "enrol_5_17": [
+   [
+    "birth_cert",
+    "0011"
+   ],
+   [
+    "passport",
+    "1111"
+   ],
+   [
+    "domicile",
+    "1110"
+   ],
+   [
+    "caste_cert",
+    "1110"
+   ],
+   [
+    "guardianship",
+    "0010"
+   ],
+   [
+    "cert_dcpo",
+    "1100"
+   ],
+   [
+    "third_gender",
+    "1111"
+   ]
+  ],
+  "enrol_u5": [
+   [
+    "birth_cert",
+    "0011"
+   ],
+   [
+    "passport",
+    "0011",
+    "nri"
+   ],
+   [
+    "guardianship",
+    "0010"
+   ],
+   [
+    "cert_dcpo",
+    "1100"
+   ]
+  ]
+ },
+ "services": {
+  "name": {
+   "list": "update",
+   "col": 0,
+   "title": {
+    "en": "Name change",
+    "ta": "பெயர் மாற்றம்"
+   },
+   "pick": {
+    "en": "Any ONE Proof of Identity (shows your name and photo)",
+    "ta": "ஏதேனும் ஒரு அடையாளச் சான்று (உங்கள் பெயர் மற்றும் புகைப்படம்)"
+   },
+   "rules": "name"
+  },
+  "address": {
+   "list": "update",
+   "col": 1,
+   "title": {
+    "en": "Address change",
+    "ta": "முகவரி மாற்றம்"
+   },
+   "pick": {
+    "en": "Any ONE Proof of Address",
+    "ta": "ஏதேனும் ஒரு முகவரிச் சான்று"
+   },
+   "rules": "address",
+   "extra": {
+    "label": {
+     "en": "No address proof in your name? Head of Family route",
+     "ta": "உங்கள் பெயரில் முகவரிச் சான்று இல்லையா? குடும்பத் தலைவர் வழி"
+    },
+    "ids": [
+     "self_decl"
+    ]
+   }
+  },
+  "dob": {
+   "list": "update",
+   "col": 3,
+   "title": {
+    "en": "Date of birth change",
+    "ta": "பிறந்த தேதி திருத்தம்"
+   },
+   "pick": {
+    "en": "Any ONE Proof of Date of Birth",
+    "ta": "ஏதேனும் ஒரு பிறந்த தேதிச் சான்று"
+   },
+   "rules": "dob"
+  },
+  "relationship": {
+   "list": "update",
+   "col": 2,
+   "title": {
+    "en": "Relationship / Head of Family update",
+    "ta": "உறவு / குடும்பத் தலைவர் திருத்தம்"
+   },
+   "pick": {
+    "en": "Any ONE Proof of Relationship",
+    "ta": "ஏதேனும் ஒரு உறவுச் சான்று"
+   },
+   "rules": "relationship"
+  },
+  "enrol_u5": {
+   "list": "enrol_u5",
+   "title": {
+    "en": "New Aadhaar: below 5 years",
+    "ta": "புதிய ஆதார்: 5 வயதுக்குக் கீழ்"
+   },
+   "rules": "enrol_u5"
+  },
+  "enrol_5_17": {
+   "list": "enrol_5_17",
+   "title": {
+    "en": "New Aadhaar: 5 to 17 years",
+    "ta": "புதிய ஆதார்: 5 முதல் 17 வயது"
+   },
+   "rules": "enrol_5_17"
+  },
+  "enrol_18": {
+   "list": "enrol_18",
+   "title": {
+    "en": "New Aadhaar: 18 years and above",
+    "ta": "புதிய ஆதார்: 18 வயதும் அதற்கு மேலும்"
+   },
+   "rules": "enrol_18"
+  }
+ },
+ "rules": {
+  "general": [
+   {
+    "en": "Every document must be currently valid, issued in your own name, and verifiable with the issuing authority.",
+    "ta": "ஆவணம் தற்போது செல்லுபடியாக வேண்டும்; உங்கள் சொந்தப் பெயரில் இருக்க வேண்டும்; வழங்கிய அதிகாரியிடம் சரிபார்க்கக்கூடியதாக இருக்க வேண்டும்."
+   },
+   {
+    "en": "Name and date of birth must be the same across all documents you submit.",
+    "ta": "நீங்கள் கொடுக்கும் அனைத்து ஆவணங்களிலும் பெயர் மற்றும் பிறந்த தேதி ஒரே மாதிரி இருக்க வேண்டும்."
+   },
+   {
+    "en": "OCI cardholders, Nepal/Bhutan nationals, Long Term Visa holders and other foreign nationals have separate rules in the UIDAI list. Ask the center.",
+    "ta": "OCI அட்டைதாரர்கள், நேபாளம்/பூடான் நாட்டினர், நீண்டகால விசா பெற்றவர்கள் மற்றும் பிற வெளிநாட்டினருக்கு UIDAI பட்டியலில் தனி விதிகள் உள்ளன. மையத்தில் கேளுங்கள்."
+   }
+  ],
+  "name": [
+   {
+    "en": "Use any one Proof of Identity (PoI) that shows your name, exactly as you want it in Aadhaar, with your photograph.",
+    "ta": "ஆதாரில் வர வேண்டிய பெயர் அப்படியே, உங்கள் புகைப்படத்துடன் உள்ள ஏதேனும் ஒரு அடையாளச் சான்று (PoI) கொடுங்கள்."
+   },
+   {
+    "en": "Aadhaar records the name as spelled, in the order, and with the abbreviations shown in the document you submit.",
+    "ta": "நீங்கள் கொடுக்கும் ஆவணத்தில் உள்ள எழுத்துக்கூட்டல், வரிசை, சுருக்கம் ஆகியவற்றின்படியே ஆதாரில் பெயர் பதிவாகும்."
+   },
+   {
+    "en": "Names are recorded in block letters. Alias or 'urf', prefixes (Shri, Smt, Dr...), military ranks, designations, service titles, awards, dots and special characters are not allowed.",
+    "ta": "பெயர் பெரிய எழுத்துகளில் (block letters) பதிவாகும். alias / 'urf', முன்னொட்டுகள் (ஶ்ரீ, திருமதி, டாக்டர்...), இராணுவப் பதவிகள், பதவிப் பெயர்கள், விருதுகள், புள்ளிகள், சிறப்புக் குறிகள் அனுமதிக்கப்படாது."
+   },
+   {
+    "en": "The new name is matched with all your earlier names in Aadhaar. A complete change of name or identity is a Major Name Change and is liable to be rejected unless a Gazette Notification is submitted.",
+    "ta": "புதிய பெயர், ஆதாரில் உங்கள் முந்தைய எல்லாப் பெயர்களுடனும் ஒப்பிடப்படும். பெயர் அல்லது அடையாளம் முழுமையாக மாறினால் அது 'முழுப் பெயர் மாற்றம்'; அரசிதழ் (Gazette) அறிவிப்பு இல்லையெனில் நிராகரிக்கப்படலாம்."
+   },
+   {
+    "en": "Surname change after marriage or divorce: Affidavit (Annexure D) and a PoI. A Marriage Certificate or Divorce Decree is accepted as PoI; if it has no photo, also bring a photo ID showing your old name.",
+    "ta": "திருமணம் அல்லது விவாகரத்திற்குப் பின் குடும்பப் பெயர் மாற்றம்: உறுதிமொழிப் பத்திரம் (இணைப்பு D) மற்றும் PoI. திருமணச் சான்றிதழ் அல்லது விவாகரத்து ஆணை PoI ஆக ஏற்கப்படும்; புகைப்படம் இல்லையெனில் பழைய பெயருடன் கூடிய புகைப்பட அடையாளமும் கொண்டு செல்லுங்கள்."
+   },
+   {
+    "en": "Third gender / transgender certificate is also accepted for a full-name change. A name change due to change of gender needs a PoI.",
+    "ta": "மூன்றாம் பாலினம் / திருநங்கை சான்றிதழும் முழுப்பெயர் மாற்றத்திற்கு ஏற்கப்படும். பாலின மாற்றத்தால் பெயர் மாறினால் PoI தேவை."
+   },
+   {
+    "en": "Child under 18 shown as 'Baby of ...': the update goes through the Head of Family and needs the applicable Proof of Relationship (for example the Birth Certificate).",
+    "ta": "'Baby of ...' என உள்ள 18 வயதுக்குட்பட்ட குழந்தை: குடும்பத் தலைவர் வழியாகப் புதுப்பிக்க, பொருந்தும் உறவுச் சான்று (எ.கா. பிறப்புச் சான்றிதழ்) தேவை.",
+    "for": "minor"
+   },
+   {
+    "en": "Small name changes for a person under 18 (surname added, removed or changed, spelling, expansion or short form, with the main name unchanged) go through the Head of Family, with a Birth Certificate or legal guardianship document showing the revised name.",
+    "ta": "18 வயதுக்குட்பட்டவரின் சிறிய பெயர் மாற்றங்கள் (குடும்பப் பெயர் சேர்த்தல்/நீக்குதல்/மாற்றுதல், எழுத்துப்பிழை, சுருக்கம்/விரிவாக்கம்; முதன்மைப் பெயர் மாறாமல்) குடும்பத் தலைவர் வழியாக, திருத்தப்பட்ட பெயருடன் கூடிய பிறப்புச் சான்றிதழ் அல்லது சட்டப்பூர்வ பாதுகாவலர் ஆவணத்துடன் செய்யப்படும்.",
+    "for": "minor"
+   },
+   {
+    "en": "UIDAI allows a name to be updated only twice in a lifetime. Check that you still have updates left. For more updates, UIDAI's exception process applies (call 1947).",
+    "ta": "UIDAI ஒரு பெயரை வாழ்நாளில் இரண்டு முறை மட்டுமே புதுப்பிக்க அனுமதிக்கும். உங்களுக்கு இன்னும் வாய்ப்பு உள்ளதா எனப் பாருங்கள். அதற்கு மேல் UIDAI-யின் விதிவிலக்கு நடைமுறை பொருந்தும் (1947-ஐ அழைக்கவும்)."
+   }
+  ],
+  "address": [
+   {
+    "en": "Use any one Proof of Address (PoA) that shows your name and your address in India.",
+    "ta": "உங்கள் பெயர் மற்றும் இந்திய முகவரி உள்ள ஏதேனும் ஒரு முகவரிச் சான்று (PoA) கொடுங்கள்."
+   },
+   {
+    "en": "Check the date limits shown next to each document. Most bills must be no older than 3 months.",
+    "ta": "ஒவ்வொரு ஆவணத்திற்கும் அருகில் உள்ள கால வரம்பைப் பாருங்கள். பெரும்பாலான ரசீதுகள் 3 மாதத்திற்கு மேல் பழையதாக இருக்கக்கூடாது."
+   },
+   {
+    "en": "No address proof in your name? Your Head of Family (HoF) can share their Aadhaar address. The HoF must have a valid Aadhaar and give the self-declaration (valid for 3 months; the form is in the UIDAI list).",
+    "ta": "உங்கள் பெயரில் முகவரிச் சான்று இல்லையா? குடும்பத் தலைவர் (HoF) தன் ஆதார் முகவரியைப் பகிரலாம். HoF-க்கு செல்லுபடியாகும் ஆதார் இருக்க வேண்டும்; சுய உறுதிமொழி (3 மாதம் செல்லும்; படிவம் UIDAI பட்டியலில் உள்ளது) கொடுக்க வேண்டும்."
+   }
+  ],
+  "dob": [
+   {
+    "en": "Below 18 (resident Indian): the Birth Certificate is the only document allowed when the recorded date of birth is 'declared' or 'approximate'.",
+    "ta": "18 வயதுக்குக் கீழ் (இந்தியாவில் வசிப்பவர்): பதிவான பிறந்த தேதி 'declared' அல்லது 'approximate' ஆக இருந்தால் பிறப்புச் சான்றிதழ் மட்டுமே ஏற்கப்படும்.",
+    "for": "minor"
+   },
+   {
+    "en": "NRI below 18: Birth Certificate or Indian Passport.",
+    "ta": "18 வயதுக்குக் கீழ் உள்ள NRI: பிறப்புச் சான்றிதழ் அல்லது இந்திய பாஸ்போர்ட்.",
+    "for": "minor"
+   },
+   {
+    "en": "18 and above: any one Proof of Date of Birth from the list.",
+    "ta": "18 வயது மற்றும் அதற்கு மேல்: பட்டியலில் உள்ள ஏதேனும் ஒரு பிறந்த தேதிச் சான்று.",
+    "for": "adult"
+   },
+   {
+    "en": "A person has only one date of birth, and a Birth Certificate is its legal proof. Updates are meant for exceptional cases: a 'declared/approximate' date that needs to become verified, or an entry mistake.",
+    "ta": "ஒருவருக்கு ஒரே ஒரு பிறந்த தேதி மட்டுமே; பிறப்புச் சான்றிதழ் அதன் சட்டப்பூர்வ ஆதாரம். 'declared/approximate' தேதியை உறுதிப்படுத்த அல்லது பதிவுப் பிழையைத் திருத்த மட்டுமே புதுப்பிப்பு அனுமதிக்கப்படும்."
+   },
+   {
+    "en": "UIDAI allows the date of birth to be updated only once in a lifetime. A later update is an exceptional case: a Birth Certificate (or corrected one) with an affidavit.",
+    "ta": "UIDAI பிறந்த தேதியை வாழ்நாளில் ஒரு முறை மட்டுமே புதுப்பிக்க அனுமதிக்கும். அதற்குப் பிந்தைய புதுப்பிப்பு விதிவிலக்கான நிலை: பிறப்புச் சான்றிதழ் (அல்லது திருத்திய சான்றிதழ்) மற்றும் உறுதிமொழிப் பத்திரம் தேவை."
+   },
+   {
+    "en": "If your date of birth is already verified from a Birth Certificate, only a corrected Birth Certificate with the same Birth Registration Number (BRN) from the same registrar is accepted, with an affidavit (Annexure I for adults, IA for children). Otherwise the request is rejected.",
+    "ta": "பிறந்த தேதி ஏற்கனவே பிறப்புச் சான்றிதழ் மூலம் உறுதியாகி இருந்தால், அதே பிறப்புப் பதிவு எண் (BRN) மற்றும் அதே பதிவாளர் வழங்கிய திருத்தப்பட்ட பிறப்புச் சான்றிதழ் மட்டுமே, உறுதிமொழிப் பத்திரத்துடன் (பெரியவர் இணைப்பு I, குழந்தை IA) ஏற்கப்படும். இல்லையெனில் நிராகரிக்கப்படும்."
+   },
+   {
+    "en": "Verified from another document (18 and above only): bring a corrected version of the same document (same authority, description, year and details except the date of birth) or a Birth Certificate, with Annexure I. A marksheet from re-sitting the exam in another year is not the same document.",
+    "ta": "வேறு ஆவணம் மூலம் உறுதியாகி இருந்தால் (18 வயது மற்றும் மேல் மட்டும்): அதே ஆவணத்தின் திருத்தப்பட்ட பிரதி (அதே அதிகாரி, விவரம், ஆண்டு, பிறந்த தேதி தவிர மற்றவை அதே) அல்லது பிறப்புச் சான்றிதழ், இணைப்பு I உடன். வேறு ஆண்டில் மீண்டும் தேர்வெழுதிப் பெற்ற மதிப்பெண் சான்றிதழ் அதே ஆவணமாகாது.",
+    "for": "adult"
+   },
+   {
+    "en": "Operator error (your Aadhaar date differs from your earlier document and you want the date in that document): submit the same document if it is still valid; otherwise a self-declaration (Annexure II for adults, IIA for children).",
+    "ta": "ஆபரேட்டர் பிழை (ஆதாரில் உள்ள தேதி முன்பு கொடுத்த ஆவணத்தில் உள்ளதிலிருந்து வேறுபடுகிறது): அந்த ஆவணம் இன்னும் செல்லுபடியானால் அதையே கொடுங்கள்; இல்லையெனில் சுய உறுதிமொழி (பெரியவர் இணைப்பு II, குழந்தை IIA)."
+   },
+   {
+    "en": "A second or later date-of-birth update needs a Birth Certificate (or a corrected one with the same BRN and registrar) with an affidavit (Annexure I / IA).",
+    "ta": "இரண்டாவது அல்லது அதற்குப் பிந்தைய பிறந்த தேதி திருத்தத்திற்கு பிறப்புச் சான்றிதழ் (அல்லது அதே BRN மற்றும் பதிவாளரின் திருத்தப்பட்ட சான்றிதழ்) மற்றும் உறுதிமொழிப் பத்திரம் (இணைப்பு I / IA) தேவை."
+   },
+   {
+    "en": "Not allowed: if you enrolled as 0-5 and the update would make you older than 5 on the enrolment date, or enrolled as 5-18 and would be older than 18, it is treated as fraud. The request is rejected and Aadhaar may be deactivated.",
+    "ta": "அனுமதிக்கப்படாது: 0-5 பிரிவில் சேர்ந்து, புதுப்பிப்பால் சேர்க்கை நாளில் 5 வயதுக்கு மேல் ஆகும்படி, அல்லது 5-18 பிரிவில் சேர்ந்து 18 வயதுக்கு மேல் ஆகும்படி இருந்தால் அது மோசடியாகக் கருதப்படும். கோரிக்கை நிராகரிக்கப்பட்டு ஆதார் முடக்கப்படலாம்."
+   },
+   {
+    "en": "If a false or invalid document was used earlier, Aadhaar may be deactivated. Reactivation is through the Regional Office with a full biometric update (face, iris, fingers), an online-verifiable Birth Certificate and an affidavit (Annexure III / IIIA).",
+    "ta": "முன்பு தவறான அல்லது செல்லாத ஆவணம் கொடுத்திருந்தால் ஆதார் முடக்கப்படலாம். மீண்டும் இயக்க, மண்டல அலுவலகம் வழியாக முழு பயோமெட்ரிக் புதுப்பிப்பு (முகம், கருவிழி, விரல்கள்), இணையத்தில் சரிபார்க்கக்கூடிய பிறப்புச் சான்றிதழ் மற்றும் உறுதிமொழிப் பத்திரம் (இணைப்பு III / IIIA) தேவை."
+   },
+   {
+    "en": "Resident foreigners: updates only for operator errors, with a self-declaration (Annexure II).",
+    "ta": "வெளிநாட்டில் இருந்து இந்தியாவில் வசிப்பவர்கள்: ஆபரேட்டர் பிழைக்கு மட்டும், சுய உறுதிமொழியுடன் (இணைப்பு II)."
+   },
+   {
+    "en": "Woman whose name changed after marriage: date-of-birth documents issued before marriage are accepted, with evidence of the name change (Aadhaar with the old name or a marriage certificate with both names).",
+    "ta": "திருமணத்திற்குப் பின் பெயர் மாறிய பெண்: திருமணத்திற்கு முன் வழங்கிய பிறந்த தேதி ஆவணங்கள், பெயர் மாற்றச் சான்றுடன் (பழைய பெயருடன் ஆதார் அல்லது இரு பெயர்களும் உள்ள திருமணச் சான்றிதழ்) ஏற்கப்படும்.",
+    "for": "adult"
+   },
+   {
+    "en": "Affidavits go on non-judicial stamp paper of at least Rs 10, signed and attested before a Magistrate or Notary Public. Source: UIDAI SOP for date-of-birth update, 24 Dec 2025.",
+    "ta": "உறுதிமொழிப் பத்திரங்கள் குறைந்தது ₹10 மதிப்புள்ள நீதித்துறை சாராத முத்திரைத் தாளில், நீதிபதி அல்லது நோட்டரி முன் கையொப்பமிட்டு சான்றொப்பம் பெற வேண்டும். ஆதாரம்: UIDAI பிறந்த தேதி திருத்த SOP, 24 டிச 2025."
+   }
+  ],
+  "relationship": [
+   {
+    "en": "A Proof of Relationship (PoR) must show your name and your Head of Family's name.",
+    "ta": "உறவுச் சான்றில் உங்கள் பெயரும் குடும்பத் தலைவரின் பெயரும் இருக்க வேண்டும்."
+   },
+   {
+    "en": "The Head of Family (a parent or legal guardian) must have a valid Aadhaar.",
+    "ta": "குடும்பத் தலைவர் (பெற்றோர் அல்லது சட்டப்பூர்வ பாதுகாவலர்) செல்லுபடியாகும் ஆதார் வைத்திருக்க வேண்டும்."
+   },
+   {
+    "en": "Both parents' Aadhaar numbers are needed (only one if the child lives with one parent or a guardian). One parent or guardian must do biometric authentication.",
+    "ta": "இரு பெற்றோரின் ஆதார் எண்களும் தேவை (ஒரு பெற்றோர்/பாதுகாவலருடன் வசித்தால் அவருடையது மட்டும்). ஒரு பெற்றோர்/பாதுகாவலர் பயோமெட்ரிக் அங்கீகாரம் செய்ய வேண்டும்."
+   },
+   {
+    "en": "The Head of Family's address in Aadhaar is used as the address.",
+    "ta": "குடும்பத் தலைவரின் ஆதார் முகவரியே பயன்படுத்தப்படும்."
+   }
+  ],
+  "enrol_u5": [
+   {
+    "en": "Children below 5 enrol through the Head of Family (HoF) route, except children in Child Care Institutions and foreign nationals.",
+    "ta": "5 வயதுக்குட்பட்ட குழந்தைகள் குடும்பத் தலைவர் (HoF) வழியாகவே சேர வேண்டும் (குழந்தைகள் காப்பகத்தில் உள்ளவர்கள், வெளிநாட்டினர் தவிர)."
+   },
+   {
+    "en": "The Head of Family (a parent or legal guardian) must have a valid Aadhaar.",
+    "ta": "குடும்பத் தலைவர் (பெற்றோர் அல்லது சட்டப்பூர்வ பாதுகாவலர்) செல்லுபடியாகும் ஆதார் வைத்திருக்க வேண்டும்."
+   },
+   {
+    "en": "Both parents' Aadhaar numbers are needed (only one if the child lives with one parent or a guardian). One parent or guardian must do biometric authentication.",
+    "ta": "இரு பெற்றோரின் ஆதார் எண்களும் தேவை (ஒரு பெற்றோர்/பாதுகாவலருடன் வசித்தால் அவருடையது மட்டும்). ஒரு பெற்றோர்/பாதுகாவலர் பயோமெட்ரிக் அங்கீகாரம் செய்ய வேண்டும்."
+   },
+   {
+    "en": "The Head of Family's address in Aadhaar is used as the address.",
+    "ta": "குடும்பத் தலைவரின் ஆதார் முகவரியே பயன்படுத்தப்படும்."
+   }
+  ],
+  "enrol_5_17": [
+   {
+    "en": "Ages 5 to 17 are encouraged to enrol through the Head of Family route (Proof of Relationship + Proof of Date of Birth). If that is not possible, use document-based enrolment with Proof of Identity, Address and Date of Birth.",
+    "ta": "5-17 வயதினர் குடும்பத் தலைவர் வழியில் (உறவுச் சான்று + பிறந்த தேதிச் சான்று) சேர ஊக்குவிக்கப்படுகிறார்கள். அது இயலாவிட்டால், அடையாளம், முகவரி, பிறந்த தேதி ஆவணங்களுடன் ஆவண அடிப்படையில் சேரலாம்."
+   },
+   {
+    "en": "The Head of Family (a parent or legal guardian) must have a valid Aadhaar.",
+    "ta": "குடும்பத் தலைவர் (பெற்றோர் அல்லது சட்டப்பூர்வ பாதுகாவலர்) செல்லுபடியாகும் ஆதார் வைத்திருக்க வேண்டும்."
+   },
+   {
+    "en": "Both parents' Aadhaar numbers are needed (only one if the child lives with one parent or a guardian). One parent or guardian must do biometric authentication.",
+    "ta": "இரு பெற்றோரின் ஆதார் எண்களும் தேவை (ஒரு பெற்றோர்/பாதுகாவலருடன் வசித்தால் அவருடையது மட்டும்). ஒரு பெற்றோர்/பாதுகாவலர் பயோமெட்ரிக் அங்கீகாரம் செய்ய வேண்டும்."
+   },
+   {
+    "en": "The Head of Family's address in Aadhaar is used as the address.",
+    "ta": "குடும்பத் தலைவரின் ஆதார் முகவரியே பயன்படுத்தப்படும்."
+   }
+  ],
+  "enrol_18": [
+   {
+    "en": "Document-based enrolment needs Proof of Identity, Proof of Address and Proof of Date of Birth. One document can cover more than one proof; for example, a passport covers all three.",
+    "ta": "ஆவண அடிப்படை சேர்க்கைக்கு அடையாளச் சான்று, முகவரிச் சான்று, பிறந்த தேதிச் சான்று மூன்றும் தேவை. ஒரு ஆவணமே ஒன்றுக்கு மேற்பட்ட சான்றாக இருக்கலாம்; உதாரணமாக, பாஸ்போர்ட் மூன்றையும் உள்ளடக்கும்."
+   }
+  ]
+ },
+ "intents": {
+  "name": [
+   "name",
+   "peyar",
+   "பெயர்",
+   "spelling",
+   "surname",
+   "initial"
+  ],
+  "address": [
+   "address",
+   "mugavari",
+   "முகவரி",
+   "addr",
+   "veedu",
+   "residence",
+   "house shift"
+  ],
+  "dob": [
+   "date of birth",
+   "dob",
+   "birth date",
+   "birthdate",
+   "pirandha",
+   "pirantha",
+   "பிறந்த தேதி",
+   "பிறந்த நாள்",
+   "பிறந்தநாள்",
+   "age correction",
+   "age change",
+   "வயது திருத்த",
+   "வயது மாற்ற"
+  ],
+  "relationship": [
+   "relationship",
+   "head of family",
+   "hof",
+   "uravu",
+   "உறவு",
+   "குடும்பத் தலைவர்",
+   "குடும்ப தலைவர்"
+  ],
+  "enrol": [
+   "new aadhaar",
+   "new enrol",
+   "enrol",
+   "puthu aadhaar",
+   "pudhu aadhaar",
+   "புதிய ஆதார்",
+   "புதிதாக ஆதார்",
+   "first time aadhaar",
+   "aadhaar illa",
+   "ஆதார் இல்லை",
+   "baby aadhaar",
+   "child aadhaar"
+  ]
+ },
+ "unlisted": {
+  "pan": {
+   "en": "PAN card",
+   "ta": "பான் கார்டு",
+   "a": [
+    "pan card",
+    "pancard",
+    "பான் கார்டு",
+    "பான் அட்டை"
+   ]
+  },
+  "student_id": {
+   "en": "School / college ID card",
+   "ta": "பள்ளி / கல்லூரி அடையாள அட்டை",
+   "a": [
+    "college id",
+    "school id",
+    "student id",
+    "பள்ளி அடையாள",
+    "கல்லூரி அடையாள"
+   ]
+  }
+ },
+ "ui": {
+  "yes": {
+   "en": "Yes. {doc} is accepted as {col}.",
+   "ta": "ஆம். {doc} {col} ஆக ஏற்கப்படும்."
+  },
+  "no": {
+   "en": "No. {doc} is not accepted as {col}. Pick a document marked as accepted from the list.",
+   "ta": "இல்லை. {doc} {col} ஆக ஏற்கப்படாது. பட்டியலில் ஏற்கப்படும் வேறு ஆவணத்தைத் தேர்ந்தெடுங்கள்."
+  },
+  "docLead": {
+   "en": "{doc} counts as these proofs for {list}:",
+   "ta": "{list}-க்கு {doc} இந்தச் சான்றுகளாக ஏற்கப்படும்:"
+  },
+  "docNone": {
+   "en": "This document is not in the UIDAI list.",
+   "ta": "இந்த ஆவணம் UIDAI பட்டியலில் இல்லை."
+  },
+  "unlistedLead": {
+   "en": "This document is not in UIDAI's list of acceptable documents, so it can't be used as proof. Use one from the list.",
+   "ta": "இந்த ஆவணம் UIDAI-யின் ஏற்கப்படும் ஆவணப் பட்டியலில் இல்லை, எனவே சான்றாகப் பயன்படுத்த முடியாது. பட்டியலில் உள்ள ஒன்றைப் பயன்படுத்துங்கள்."
+  },
+  "fallbackTitle": {
+   "en": "No exact answer found",
+   "ta": "சரியான பதில் கிடைக்கவில்லை"
+  },
+  "fallbackLead": {
+   "en": "Your question didn't match the UIDAI document list. Try one of these, or visit your nearest Aadhaar center.",
+   "ta": "உங்கள் கேள்வி UIDAI ஆவணப் பட்டியலுடன் பொருந்தவில்லை. கீழே உள்ளவற்றில் ஒன்றை முயலுங்கள் அல்லது அருகிலுள்ள ஆதார் மையத்திற்குச் செல்லுங்கள்."
+  },
+  "ageTitle": {
+   "en": "Which age group?",
+   "ta": "எந்த வயதுப் பிரிவு?"
+  },
+  "ageLead": {
+   "en": "The documents are different for each age group.",
+   "ta": "ஒவ்வொரு வயதுப் பிரிவுக்கும் ஆவணங்கள் வேறுபடும்."
+  },
+  "ageChips": [
+   {
+    "label": {
+     "en": "Below 5 years",
+     "ta": "5 வயதுக்குக் கீழ்"
+    },
+    "q": "New Aadhaar, age 3"
+   },
+   {
+    "label": {
+     "en": "5 to 17 years",
+     "ta": "5 முதல் 17 வயது"
+    },
+    "q": "New Aadhaar, age 10"
+   },
+   {
+    "label": {
+     "en": "18 and above",
+     "ta": "18 மற்றும் அதற்கு மேல்"
+    },
+    "q": "New Aadhaar, age 25"
+   }
+  ],
+  "special": {
+   "en": "Special cases only (use only if it applies to you)",
+   "ta": "சிறப்பு நிலைகளுக்கு மட்டும் (உங்களுக்குப் பொருந்தினால் மட்டும்)"
+  },
+  "redacted": {
+   "en": "Aadhaar number removed from your message for privacy.",
+   "ta": "தனியுரிமைக்காக உங்கள் செய்தியிலிருந்த ஆதார் எண் நீக்கப்பட்டது."
+  },
+  "starters": [
+   {
+    "label": {
+     "en": "Name change documents",
+     "ta": "பெயர் மாற்ற ஆவணங்கள்"
+    },
+    "q": "What documents are needed for name change?"
+   },
+   {
+    "label": {
+     "en": "Address change documents",
+     "ta": "முகவரி மாற்ற ஆவணங்கள்"
+    },
+    "q": "What documents are needed for address change?"
+   },
+   {
+    "label": {
+     "en": "Date of birth change",
+     "ta": "பிறந்த தேதி திருத்தம்"
+    },
+    "q": "Date of birth change documents"
+   },
+   {
+    "label": {
+     "en": "New Aadhaar for a child",
+     "ta": "குழந்தைக்குப் புதிய ஆதார்"
+    },
+    "q": "New Aadhaar for child"
+   }
+  ]
+ },
+ "names": {
+  "cats": {
+   "same": {
+    "title": {
+     "en": "No name change needed",
+     "ta": "பெயர் மாற்றம் தேவையில்லை"
+    },
+    "lead": {
+     "en": "The old and new names are the same.",
+     "ta": "பழைய மற்றும் புதிய பெயர்கள் ஒன்றே."
+    },
+    "needs": []
+   },
+   "empty": {
+    "title": {
+     "en": "Enter both names",
+     "ta": "இரு பெயர்களையும் உள்ளிடுங்கள்"
+    },
+    "lead": {
+     "en": "Type the name as it is in Aadhaar now and the name you want.",
+     "ta": "ஆதாரில் தற்போதுள்ள பெயரையும் விரும்பும் புதிய பெயரையும் உள்ளிடுங்கள்."
+    },
+    "needs": []
+   },
+   "minor": {
+    "title": {
+     "en": "Minor name change",
+     "ta": "சிறிய பெயர் மாற்றம்"
+    },
+    "lead": {
+     "en": "Initials, middle or last name, order or spelling.",
+     "ta": "முதலெழுத்து, நடு/கடைசிப் பெயர், வரிசை அல்லது எழுத்துப்பிழை."
+    },
+    "needs": [
+     "poi_minor_por"
+    ]
+   },
+   "f": {
+    "title": {
+     "en": "Data entry error",
+     "ta": "தரவு உள்ளீட்டுப் பிழை"
+    },
+    "lead": {
+     "en": "Your name was wrongly recorded, but a document you submitted earlier shows the correct name. The new name must match that earlier document held by UIDAI, otherwise the request is rejected.",
+     "ta": "உங்கள் பெயர் தவறாகப் பதிவாகியுள்ளது, ஆனால் முன்பு கொடுத்த ஆவணத்தில் சரியான பெயர் உள்ளது. புதிய பெயர், UIDAI-யிடம் உள்ள அந்த முந்தைய ஆவணத்துடன் பொருந்த வேண்டும்; இல்லையெனில் நிராகரிக்கப்படும்."
+    },
+    "needs": [
+     "aff:BC",
+     "poi_por"
+    ]
+   },
+   "g": {
+    "title": {
+     "en": "Error in regional-language name",
+     "ta": "மொழிப் பெயரில் பிழை"
+    },
+    "lead": {
+     "en": "The English name is correct but the regional-language name is wrong.",
+     "ta": "ஆங்கிலப் பெயர் சரி, ஆனால் பிராந்திய மொழிப் பெயர் தவறு."
+    },
+    "needs": [
+     "poi"
+    ]
+   },
+   "h": {
+    "title": {
+     "en": "Surname change after marriage or divorce",
+     "ta": "திருமணம் / விவாகரத்திற்குப் பின் குடும்பப் பெயர் மாற்றம்"
+    },
+    "lead": {
+     "en": "A surname is added or replaced because of marriage or divorce.",
+     "ta": "திருமணம் அல்லது விவாகரத்தால் குடும்பப் பெயர் சேர்க்கப்படுகிறது அல்லது மாற்றப்படுகிறது."
+    },
+    "needs": [
+     "aff:D",
+     "poi"
+    ]
+   },
+   "i": {
+    "title": {
+     "en": "Name change due to change of gender",
+     "ta": "பாலின மாற்றத்தால் பெயர் மாற்றம்"
+    },
+    "lead": {
+     "en": "The name changes because the gender is changed.",
+     "ta": "பாலினம் மாறுவதால் பெயர் மாறுகிறது."
+    },
+    "needs": [
+     "poi"
+    ]
+   },
+   "j": {
+    "title": {
+     "en": "'Baby of ...' name update",
+     "ta": "'Baby of ...' பெயர் புதுப்பிப்பு"
+    },
+    "lead": {
+     "en": "Head of Family based update of a child (under 18) from 'Baby of ...' to a proper name.",
+     "ta": "18 வயதுக்குட்பட்ட குழந்தையின் 'Baby of ...' பெயரை குடும்பத் தலைவர் வழியாக உண்மையான பெயராக மாற்றுதல்."
+    },
+    "needs": [
+     "por"
+    ]
+   },
+   "k": {
+    "title": {
+     "en": "Dropping ranks, designations and prefixes",
+     "ta": "பதவிகள், பட்டங்கள், முன்னொட்டுகளை நீக்குதல்"
+    },
+    "lead": {
+     "en": "Prefixes such as Shri, Smt, Dr, Prof, Justice or military ranks are removed from the name.",
+     "ta": "ஶ்ரீ, திருமதி, டாக்டர், பேராசிரியர், நீதிபதி அல்லது இராணுவப் பதவி போன்ற முன்னொட்டுகள் பெயரிலிருந்து நீக்கப்படுகின்றன."
+    },
+    "needs": [
+     "poi"
+    ]
+   },
+   "l": {
+    "title": {
+     "en": "Capital letters correction",
+     "ta": "பெரிய எழுத்துத் திருத்தம்"
+    },
+    "lead": {
+     "en": "Randomly occurring capital letters are corrected.",
+     "ta": "ஆங்காங்கே வந்த பெரிய எழுத்துகள் திருத்தப்படுகின்றன."
+    },
+    "needs": [
+     "none"
+    ]
+   },
+   "m": {
+    "title": {
+     "en": "Removal of dots",
+     "ta": "புள்ளிகளை நீக்குதல்"
+    },
+    "lead": {
+     "en": "Dots are removed from the name.",
+     "ta": "பெயரிலிருந்து புள்ளிகள் நீக்கப்படுகின்றன."
+    },
+    "needs": [
+     "none"
+    ]
+   },
+   "lm": {
+    "title": {
+     "en": "Capital letters and dots correction",
+     "ta": "பெரிய எழுத்து மற்றும் புள்ளித் திருத்தம்"
+    },
+    "lead": {
+     "en": "Capital letters are corrected and dots are removed.",
+     "ta": "பெரிய எழுத்துகள் திருத்தப்பட்டு புள்ளிகள் நீக்கப்படுகின்றன."
+    },
+    "needs": [
+     "none"
+    ]
+   },
+   "n": {
+    "title": {
+     "en": "Removing 'urf' / 'alias'",
+     "ta": "'urf' / 'alias' நீக்குதல்"
+    },
+    "lead": {
+     "en": "Keep only one of the two names and remove the other along with 'urf' or 'alias'.",
+     "ta": "இரு பெயர்களில் ஒன்றை மட்டும் வைத்து, மற்றதையும் 'urf' / 'alias்' ஐயும் நீக்குதல்."
+    },
+    "needs": [
+     "aff:EF",
+     "poi_minor_por"
+    ]
+   },
+   "unsure": {
+    "title": {
+     "en": "Cannot be sure from the names",
+     "ta": "பெயர்களை வைத்து உறுதியாகச் சொல்ல முடியாது"
+    },
+    "lead": {
+     "en": "Only an initial was replaced by another initial. UIDAI may treat this as a minor change or as a Major Name Change, so both routes are shown.",
+     "ta": "ஒரு முதலெழுத்து வேறொரு முதலெழுத்தால் மாற்றப்பட்டுள்ளது. UIDAI இதை சிறிய மாற்றமாகவோ முழுப் பெயர் மாற்றமாகவோ கருதலாம்; எனவே இரு வழிகளும் காட்டப்படுகின்றன."
+    },
+    "needs": [
+     "poi_minor_por",
+     "gazette_maybe"
+    ]
+   },
+   "o": {
+    "title": {
+     "en": "Major name change",
+     "ta": "முழுப் பெயர் மாற்றம்"
+    },
+    "lead": {
+     "en": "A complete change of name or identity. Only a Gazette Notification for the name change is accepted as the document.",
+     "ta": "பெயர் அல்லது அடையாளம் முழுமையாக மாறுகிறது. பெயர் மாற்றத்திற்கான அரசிதழ் (Gazette) அறிவிப்பு மட்டுமே ஏற்கப்படும்."
+    },
+    "needs": [
+     "gazette"
+    ]
+   },
+   "surname": {
+    "title": {
+     "en": "Surname changed",
+     "ta": "குடும்பப் பெயர் மாற்றம்"
+    },
+    "lead": {
+     "en": "What you need depends on the reason.",
+     "ta": "தேவையானவை காரணத்தைப் பொறுத்தது."
+    },
+    "needs": [
+     "aff:D",
+     "poi",
+     "gazette_other"
+    ]
+   }
+  },
+  "affidavits": {
+   "B": {
+    "en": "Affidavit, Annexure B (adults): name wrongly recorded due to a data entry error",
+    "ta": "உறுதிமொழிப் பத்திரம், இணைப்பு B (பெரியவர்): தரவு உள்ளீட்டுப் பிழையால் பெயர் தவறாகப் பதிவு"
+   },
+   "C": {
+    "en": "Affidavit, Annexure C (minors, by parent/guardian): name wrongly recorded due to a data entry error",
+    "ta": "உறுதிமொழிப் பத்திரம், இணைப்பு C (சிறுவர்; பெற்றோர்/பாதுகாவலர்): தரவு உள்ளீட்டுப் பிழையால் பெயர் தவறாகப் பதிவு"
+   },
+   "D": {
+    "en": "Affidavit, Annexure D: change of surname after marriage or divorce",
+    "ta": "உறுதிமொழிப் பத்திரம், இணைப்பு D: திருமணம் / விவாகரத்திற்குப் பின் குடும்பப் பெயர் மாற்றம்"
+   },
+   "E": {
+    "en": "Affidavit, Annexure E (adults): retain one name and remove 'urf' / 'alias'",
+    "ta": "உறுதிமொழிப் பத்திரம், இணைப்பு E (பெரியவர்): ஒரு பெயரை வைத்து 'urf' / 'alias' நீக்குதல்"
+   },
+   "F": {
+    "en": "Affidavit, Annexure F (minors, by parent/guardian): retain one name and remove 'urf' / 'alias'",
+    "ta": "உறுதிமொழிப் பத்திரம், இணைப்பு F (சிறுவர்; பெற்றோர்/பாதுகாவலர்): ஒரு பெயரை வைத்து 'urf' / 'alias' நீக்குதல்"
+   }
+  },
+  "affNote": {
+   "en": "Print on non-judicial stamp paper of at least ₹10. Sign it and get it attested before a Judicial/Executive Magistrate or Notary Public. The format is in the UIDAI SOP.",
+   "ta": "குறைந்தது ₹10 மதிப்புள்ள நீதித்துறை சாராத முத்திரைத் தாளில் அச்சிடுங்கள். கையொப்பமிட்டு நீதித்துறை/நிர்வாக நீதிபதி அல்லது நோட்டரி முன் சான்றொப்பம் பெறுங்கள். படிவம் UIDAI SOP-ல் உள்ளது."
+  },
+  "gazetteItem": {
+   "en": "Gazette Notification for the name change",
+   "ta": "பெயர் மாற்றத்திற்கான அரசிதழ் அறிவிப்பு"
+  },
+  "gazetteNote": {
+   "en": "Without it, a complete name change is liable to be rejected.",
+   "ta": "இது இல்லையெனில் முழுமையான பெயர் மாற்றக் கோரிக்கை நிராகரிக்கப்படலாம்."
+  },
+  "subs": {
+   "a": {
+    "en": "initials expanded or shortened",
+    "ta": "முதலெழுத்து விரிவாக்கம் / சுருக்கம்"
+   },
+   "b": {
+    "en": "middle or last name added or removed",
+    "ta": "நடு / கடைசிப் பெயர் சேர்த்தல் அல்லது நீக்கல்"
+   },
+   "c": {
+    "en": "order of names changed",
+    "ta": "பெயர்களின் வரிசை மாற்றம்"
+   },
+   "d": {
+    "en": "spelling correction (similar sound)",
+    "ta": "எழுத்துப்பிழை திருத்தம் (ஒலி ஒத்தது)"
+   }
+  },
+  "ui": {
+   "poi": {
+    "en": "Any ONE Proof of Identity (PoI)",
+    "ta": "ஏதேனும் ஒரு அடையாளச் சான்று (PoI)"
+   },
+   "por": {
+    "en": "Any ONE Proof of Relationship (PoR)",
+    "ta": "ஏதேனும் ஒரு உறவுச் சான்று (PoR)"
+   },
+   "porOr": {
+    "en": "Or any ONE Proof of Relationship (PoR)",
+    "ta": "அல்லது ஏதேனும் ஒரு உறவுச் சான்று (PoR)"
+   },
+   "porMinor": {
+    "en": "Children under 18: Proof of Relationship (Head of Family update)",
+    "ta": "18 வயதுக்குட்பட்டோர்: உறவுச் சான்று (குடும்பத் தலைவர் வழி)"
+   },
+   "aff": {
+    "en": "Affidavit",
+    "ta": "உறுதிமொழிப் பத்திரம்"
+   },
+   "gazette": {
+    "en": "Gazette Notification",
+    "ta": "அரசிதழ் அறிவிப்பு"
+   },
+   "gazetteOther": {
+    "en": "Any other reason: Major Name Change",
+    "ta": "வேறு காரணம்: முழுப் பெயர் மாற்றம்"
+   },
+   "marriage": {
+    "en": "If it is because of marriage or divorce",
+    "ta": "திருமணம் / விவாகரத்து காரணம் எனில்"
+   },
+   "detected": {
+    "en": "Detected",
+    "ta": "கண்டறியப்பட்டது"
+   },
+   "maybeMajor": {
+    "en": "If the center treats it as a different name (Major Name Change)",
+    "ta": "மையம் இதை வேறு பெயராகக் கருதினால் (முழுப் பெயர் மாற்றம்)"
+   },
+   "none": {
+    "en": "No document required.",
+    "ta": "ஆவணம் எதுவும் தேவையில்லை."
+   }
+  },
+  "rules": {
+   "estimate": {
+    "en": "This is an automatic estimate from the two names. UIDAI matches the new name with all your earlier names, so the center makes the final decision.",
+    "ta": "இது இரு பெயர்களை வைத்துத் தானாகச் செய்த மதிப்பீடு. UIDAI புதிய பெயரை உங்கள் முந்தைய எல்லாப் பெயர்களுடனும் ஒப்பிடும்; இறுதி முடிவு மையத்தினுடையது."
+   },
+   "bNote": {
+    "en": "If the name changed because of marriage or divorce (a surname added or replaced), you need Affidavit (Annexure D) and a PoI instead. Choose 'Marriage / divorce' to see it.",
+    "ta": "திருமணம் அல்லது விவாகரத்தால் (குடும்பப் பெயர் சேர்ப்பு/மாற்றம்) பெயர் மாறினால், அதற்குப் பதிலாக உறுதிமொழிப் பத்திரம் (இணைப்பு D) மற்றும் PoI தேவை. 'திருமணம் / விவாகரத்து' ஐத் தேர்ந்தெடுத்துப் பாருங்கள்."
+   },
+   "phonetic": {
+    "en": "The spelling match is approximate (similar-sounding names). Confirm with the center.",
+    "ta": "எழுத்துப்பிழை ஒப்பீடு தோராயமானது (ஒலி ஒத்த பெயர்கள்). மையத்தில் உறுதிசெய்யுங்கள்."
+   },
+   "limit": {
+    "en": "UIDAI allows a name to be updated only twice in a lifetime. Check that you still have updates left. For more updates, UIDAI's exception process applies (call 1947).",
+    "ta": "UIDAI ஒரு பெயரை வாழ்நாளில் இரண்டு முறை மட்டுமே புதுப்பிக்க அனுமதிக்கும். உங்களுக்கு இன்னும் வாய்ப்பு உள்ளதா எனப் பாருங்கள். அதற்கு மேல் UIDAI-யின் விதிவிலக்கு நடைமுறை பொருந்தும் (1947-ஐ அழைக்கவும்)."
+   },
+   "docNew": {
+    "en": "Bring documents that show the new name exactly as you want it in Aadhaar. Aadhaar copies the name as written in the document you submit.",
+    "ta": "ஆதாரில் வர வேண்டிய புதிய பெயர் அப்படியே உள்ள ஆவணங்களைக் கொண்டு செல்லுங்கள். நீங்கள் கொடுக்கும் ஆவணத்தில் எழுதியுள்ளபடியே பெயர் ஆதாரில் பதிவாகும்."
+   },
+   "babyAdult": {
+    "en": "'Baby of ...' updates are for children under 18 through the Head of Family. Choose 'Below 18' if this is a child.",
+    "ta": "'Baby of ...' புதுப்பிப்பு 18 வயதுக்குட்பட்ட குழந்தைகளுக்கு, குடும்பத் தலைவர் வழியாக. இது குழந்தை எனில் '18-க்குக் கீழ்' என்பதைத் தேர்ந்தெடுங்கள்."
+   },
+   "dots": {
+    "en": "The new name has dots or special characters. Aadhaar names cannot contain them.",
+    "ta": "புதிய பெயரில் புள்ளிகள் அல்லது சிறப்புக் குறிகள் உள்ளன. ஆதார் பெயரில் அவை அனுமதிக்கப்படாது."
+   },
+   "prefix": {
+    "en": "The new name has a prefix, rank or designation (like Shri, Dr, Col). These are not recorded in Aadhaar.",
+    "ta": "புதிய பெயரில் முன்னொட்டு, பதவி அல்லது பட்டம் (ஶ்ரீ, டாக்டர், கர்னல் போன்றவை) உள்ளது. அவை ஆதாரில் பதிவாகாது."
+   },
+   "sop": [
+    {
+     "en": "Aadhaar names are in block letters. Alias or 'urf', prefixes, ranks, designations, awards, dots and special characters are not allowed.",
+     "ta": "ஆதார் பெயர்கள் பெரிய எழுத்துகளில் இருக்கும். alias / 'urf', முன்னொட்டுகள், பதவிகள், விருதுகள், புள்ளிகள், சிறப்புக் குறிகள் அனுமதிக்கப்படாது."
+    },
+    {
+     "en": "The name is updated as per the spelling, sequence and abbreviation in the document you submit.",
+     "ta": "நீங்கள் கொடுக்கும் ஆவணத்தில் உள்ள எழுத்துக்கூட்டல், வரிசை, சுருக்கத்தின்படியே பெயர் புதுப்பிக்கப்படும்."
+    },
+    {
+     "en": "The new name is matched with all earlier names. A complete change is liable to be rejected without a Gazette Notification.",
+     "ta": "புதிய பெயர் முந்தைய எல்லாப் பெயர்களுடனும் ஒப்பிடப்படும். முழுமையான மாற்றம் அரசிதழ் அறிவிப்பு இல்லாமல் நிராகரிக்கப்படலாம்."
+    },
+    {
+     "en": "Submitted PoI/PoR documents, affidavits and Gazette Notifications are checked for genuineness. Source: UIDAI SOP for name update, 18 Sep 2026.",
+     "ta": "கொடுக்கப்படும் PoI/PoR ஆவணங்கள், உறுதிமொழிப் பத்திரங்கள், அரசிதழ் அறிவிப்புகள் உண்மைத்தன்மைக்காகச் சரிபார்க்கப்படும். ஆதாரம்: UIDAI பெயர் திருத்த SOP, 18 செப் 2026."
+    }
+   ]
+  }
+ }
+}
