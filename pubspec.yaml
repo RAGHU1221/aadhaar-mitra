@@ -1,7 +1,7 @@
 name: aadhaar_mitra
 description: Aadhaar documents helper, center finder and automatic query answers (UIDAI list).
 publish_to: "none"
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -10,6 +10,8 @@ dependencies:
   flutter:
     sdk: flutter
   url_launcher: ^6.3.0
+  pdf: ^3.11.1
+  printing: ^5.13.1
 
 dev_dependencies:
   flutter_test:

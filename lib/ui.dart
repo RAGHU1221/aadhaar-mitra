@@ -282,6 +282,7 @@ class AnswerCard extends StatelessWidget {
   final Set<String> ticked;
   final void Function(String) onToggle;
   final void Function(QuickAsk) onChip;
+  final void Function(String letter)? onForm;
   const AnswerCard(
       {super.key,
       required this.a,
@@ -289,7 +290,8 @@ class AnswerCard extends StatelessWidget {
       required this.keyPrefix,
       required this.ticked,
       required this.onToggle,
-      required this.onChip});
+      required this.onChip,
+      this.onForm});
 
   @override
   Widget build(BuildContext context) {
@@ -339,6 +341,18 @@ class AnswerCard extends StatelessWidget {
                             Text(it.name, style: const TextStyle(color: kInk, fontSize: 14)),
                             if (it.note != null)
                               Text(it.note!, style: const TextStyle(color: kSoft, fontSize: 12)),
+                            if (it.form != null && onForm != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: Keycap(
+                                    ta ? 'உறுதிமொழிப் பத்திரம் பதிவிறக்கு (PDF)' : 'Download affidavit (PDF)',
+                                    compact: true,
+                                    icon: Icons.download,
+                                    top: const Color(0xFF4F86D8),
+                                    bottom: const Color(0xFF2A5AA8),
+                                    fg: Colors.white,
+                                    onTap: () => onForm!(it.form!)),
+                              ),
                           ]),
                         ),
                       ]),

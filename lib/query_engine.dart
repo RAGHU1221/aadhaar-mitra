@@ -4,7 +4,8 @@ class DocItem {
   final String id;
   final String name;
   final String? note;
-  const DocItem(this.id, this.name, this.note);
+  final String? form; // affidavit letter (B, C, D, E, F) when a downloadable form exists
+  const DocItem(this.id, this.name, this.note, [this.form]);
 }
 
 class DocGroup {
@@ -117,6 +118,27 @@ class QueryEngine {
     return a;
   }
 
+  /// Documents of the 'update' list that count for one proof column
+  /// (0 = identity, 1 = address, 2 = relationship, 3 = date of birth).
+  /// Documents that only fit special situations (prison, shelter home, child care...).
+  bool _isSpecial(String id) => (_docs[id] as Map<String, dynamic>)['sp'] == true;
+
+  String specialLabel(String lang) => _t(_ui['special'], lang);
+
+  /// Common documents first, special-case documents in a separate group.
+  List<DocGroup> docGroups(int col, String label, String lang) {
+    final list = (kb['lists'] as Map<String, dynamic>)['update'] as List;
+    final main = <DocItem>[], special = <DocItem>[];
+    for (final e in list) {
+      if ((e[1] as String)[col] != '1') continue;
+      (_isSpecial(e[0] as String) ? special : main).add(_item(e[0] as String, lang));
+    }
+    return [
+      if (main.isNotEmpty) DocGroup(label, main),
+      if (special.isNotEmpty) DocGroup(specialLabel(lang), special),
+    ];
+  }
+
   /// Documents for one service: name | address | dob | relationship | enrol (age optional).
   Answer forService(String svc, {int? age, String lang = 'en'}) => _service(svc, age, lang);
 
@@ -183,16 +205,18 @@ class QueryEngine {
     final onlyCol = s['col'] as int?;
     final groups = <DocGroup>[];
     for (final c in (onlyCol != null ? [onlyCol] : [0, 1, 2, 3])) {
-      final items = <DocItem>[];
+      final items = <DocItem>[], special = <DocItem>[];
       for (final e in list) {
         if ((e[1] as String)[c] == '1') {
-          items.add(_item(e[0] as String, lang, e.length > 2 ? e[2] : null));
+          final it = _item(e[0] as String, lang, e.length > 2 ? e[2] : null);
+          (_isSpecial(e[0] as String) ? special : items).add(it);
         }
       }
       if (items.isNotEmpty) {
         groups.add(DocGroup(
             onlyCol != null ? _t(s['pick'], lang) : _t(cols[c], lang), items));
       }
+      if (special.isNotEmpty) groups.add(DocGroup(specialLabel(lang), special));
     }
     final extra = s['extra'];
     if (extra != null) {

@@ -1,0 +1,133 @@
+import 'package:flutter/material.dart';
+import 'affidavit.dart';
+import 'affidavit_pdf.dart';
+import 'name_engine.dart';
+import 'query_engine.dart';
+import 'ui.dart';
+
+/// "Old name -> New name": type both names and see the documents UIDAI's SOP asks for.
+class NameCheckCard extends StatefulWidget {
+  final QueryEngine engine;
+  final bool ta;
+  const NameCheckCard(this.engine, this.ta, {super.key});
+
+  @override
+  State<NameCheckCard> createState() => _NameCheckCardState();
+}
+
+class _NameCheckCardState extends State<NameCheckCard> {
+  late final NameEngine _ne = NameEngine(widget.engine);
+  final _old = TextEditingController();
+  final _new = TextEditingController();
+  final _ticked = <String>{};
+  bool _minor = false;
+  bool _shown = false;
+  String? _reason;
+
+  static const _reasons = [
+    ['h', 'Marriage / divorce', 'திருமணம் / விவாகரத்து'],
+    ['i', 'Gender change', 'பாலின மாற்றம்'],
+    ['f', 'Data entry error', 'தரவு உள்ளீட்டுப் பிழை'],
+    ['g', 'Regional-language error', 'பிராந்திய மொழிப் பிழை'],
+  ];
+
+  Future<void> _download(String letter) async {
+    final ta = widget.ta;
+    final spec = Affidavit.build(letter, oldName: _old.text, newName: _new.text, minor: _minor);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await shareAffidavit(spec);
+      if (spec.nonEnglish) {
+        messenger.showSnackBar(SnackBar(
+            content: Text(ta
+                ? 'பெயர்களை ஆங்கிலப் பெரிய எழுத்துகளில் உள்ளிட்டால் படிவத்தில் நிரப்பப்படும்; இப்போது வெற்றிடங்கள் விடப்பட்டுள்ளன.'
+                : 'Names in other scripts are left blank. Type them in English block letters to prefill.')));
+      }
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(
+          content: Text(ta ? 'PDF உருவாக்க முடியவில்லை.' : 'Could not create the PDF.')));
+    }
+  }
+
+  @override
+  void dispose() {
+    _old.dispose();
+    _new.dispose();
+    super.dispose();
+  }
+
+  Widget _pill(String label, bool on, VoidCallback tap) => Keycap(label,
+      compact: true,
+      top: on ? kLeatherTop : const Color(0xFFF9F3E5),
+      bottom: on ? kLeatherBottom : const Color(0xFFD9CCB0),
+      fg: on ? const Color(0xFFF6E7C8) : kInk,
+      onTap: tap);
+
+  Widget _label(String t) => Padding(
+      padding: const EdgeInsets.only(top: 12, bottom: 6),
+      child: Text(t, style: const TextStyle(color: kSoft, fontSize: 12, fontWeight: FontWeight.w600)));
+
+  Widget _field(TextEditingController c, String hint) => InsetBox(
+        child: TextField(
+          controller: c,
+          onChanged: (_) => setState(() {}),
+          style: const TextStyle(color: kInk),
+          decoration: InputDecoration(
+              border: InputBorder.none, hintText: hint, hintStyle: const TextStyle(color: kSoft)),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final ta = widget.ta;
+    final lang = ta ? 'ta' : 'en';
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      PaperCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(ta ? 'பழைய பெயர் → புதிய பெயர்' : 'Old name → New name',
+              style: const TextStyle(color: kInk, fontSize: 16, fontWeight: FontWeight.w700)),
+          _label(ta ? 'ஆதாரில் தற்போதுள்ள பெயர்' : 'Name now in Aadhaar'),
+          _field(_old, ta ? 'எ.கா. K RAGHU' : 'e.g. K RAGHU'),
+          _label(ta ? 'விரும்பும் புதிய பெயர்' : 'Name you want'),
+          _field(_new, ta ? 'எ.கா. KANNAN RAGHU' : 'e.g. KANNAN RAGHU'),
+          _label(ta ? 'ஆதார் வைத்திருப்பவரின் வயது' : 'Age of the Aadhaar holder'),
+          Wrap(spacing: 8, runSpacing: 10, children: [
+            _pill(ta ? '18 மற்றும் மேல்' : '18 and above', !_minor, () => setState(() => _minor = false)),
+            _pill(ta ? '18-க்குக் கீழ்' : 'Below 18', _minor, () => setState(() => _minor = true)),
+          ]),
+          _label(ta ? 'சிறப்பு காரணம் (பொருந்தினால் மட்டும்)' : 'Special reason (only if it applies)'),
+          Wrap(spacing: 8, runSpacing: 10, children: [
+            for (final r in _reasons)
+              _pill(ta ? r[2] : r[1], _reason == r[0],
+                  () => setState(() => _reason = _reason == r[0] ? null : r[0])),
+          ]),
+          const SizedBox(height: 16),
+          Keycap(ta ? 'ஆவணங்களைக் காட்டு' : 'Show documents',
+              icon: Icons.fact_check,
+              top: const Color(0xFF3F8A52),
+              bottom: const Color(0xFF2A5F37),
+              fg: Colors.white,
+              onTap: () {
+                FocusManager.instance.primaryFocus?.unfocus();
+                setState(() {
+                  _shown = true;
+                  _ticked.clear();
+                });
+              }),
+        ]),
+      ),
+      if (_shown)
+        AppearIn(
+          child: AnswerCard(
+            a: _ne.answer(_old.text, _new.text, minor: _minor, reason: _reason, lang: lang),
+            ta: ta,
+            keyPrefix: 'n',
+            ticked: _ticked,
+            onToggle: (k) => setState(() => _ticked.contains(k) ? _ticked.remove(k) : _ticked.add(k)),
+            onChip: (_) {},
+            onForm: _download,
+          ),
+        ),
+    ]);
+  }
+}
