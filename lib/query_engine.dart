@@ -120,6 +120,8 @@ class QueryEngine {
 
   /// Documents of the 'update' list that count for one proof column
   /// (0 = identity, 1 = address, 2 = relationship, 3 = date of birth).
+  DocItem docItem(String id, String lang) => _item(id, lang);
+
   /// Documents that only fit special situations (prison, shelter home, child care...).
   bool _isSpecial(String id) => (_docs[id] as Map<String, dynamic>)['sp'] == true;
 

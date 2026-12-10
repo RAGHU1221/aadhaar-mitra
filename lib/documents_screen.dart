@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dob_check_card.dart';
 import 'name_check_card.dart';
 import 'query_engine.dart';
 import 'ui.dart';
@@ -11,6 +12,7 @@ class _Tile {
 
 const _tiles = [
   _Tile('namecheck', Icons.compare_arrows, 'Old → New name', 'பழைய → புதிய பெயர்'),
+  _Tile('dobcheck', Icons.event_repeat, 'DOB: Old → New', 'பிறந்த தேதி: பழைய → புதிய'),
   _Tile('enrol', Icons.person_add, 'New Aadhaar', 'புதிய ஆதார்'),
   _Tile('name', Icons.badge, 'Name change', 'பெயர் மாற்றம்'),
   _Tile('address', Icons.home, 'Address change', 'முகவரி மாற்றம்'),
@@ -50,14 +52,15 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
       top: _sel == t.key ? kLeatherTop : const Color(0xFFF9F3E5),
       bottom: _sel == t.key ? kLeatherBottom : const Color(0xFFD9CCB0),
       fg: _sel == t.key ? const Color(0xFFF6E7C8) : kInk,
-      onTap: () => t.key == 'namecheck'
+      onTap: () => (t.key == 'namecheck' || t.key == 'dobcheck')
           ? setState(() {
-              _sel = 'namecheck';
+              _sel = t.key;
               _cur = null;
               _ticked.clear();
               _ver++;
             })
           : _show((l) => widget.engine.forService(t.key, lang: l), sel: t.key));
+
 
   @override
   Widget build(BuildContext context) {
@@ -83,6 +86,8 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
           layoutBuilder: topStackLayout,
           child: _sel == 'namecheck'
               ? NameCheckCard(widget.engine, ta, key: const ValueKey('namecheck'))
+              : _sel == 'dobcheck'
+              ? DobCheckCard(widget.engine, ta, key: const ValueKey('dobcheck'))
               : _cur != null
               ? AnswerCard(
                   key: ValueKey('a$_ver'),

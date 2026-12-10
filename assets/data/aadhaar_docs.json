@@ -1650,5 +1650,335 @@
     }
    ]
   }
+ },
+ "dobcheck": {
+  "cats": {
+   "same": {
+    "title": {
+     "en": "No change needed",
+     "ta": "மாற்றம் தேவையில்லை"
+    },
+    "lead": {
+     "en": "The old and new dates of birth are the same.",
+     "ta": "பழைய மற்றும் புதிய பிறந்த தேதிகள் ஒன்றே."
+    }
+   },
+   "invalid": {
+    "title": {
+     "en": "Check the new date of birth",
+     "ta": "புதிய பிறந்த தேதியைச் சரிபாருங்கள்"
+    },
+    "lead": {
+     "en": "The new date of birth cannot be in the future.",
+     "ta": "புதிய பிறந்த தேதி எதிர்காலத்தில் இருக்க முடியாது."
+    }
+   },
+   "foreign_no": {
+    "title": {
+     "en": "Not entertained",
+     "ta": "ஏற்கப்படாது"
+    },
+    "lead": {
+     "en": "For resident foreigners a date-of-birth update is accepted only to correct an operator error. It is not entertained on any other grounds.",
+     "ta": "இந்தியாவில் வசிக்கும் வெளிநாட்டினருக்கு, ஆபரேட்டர் பிழையைத் திருத்த மட்டுமே பிறந்த தேதி மாற்றம் ஏற்கப்படும். வேறு காரணங்களுக்கு ஏற்கப்படாது."
+    }
+   },
+   "foreign_op": {
+    "title": {
+     "en": "Operator error (resident foreigner)",
+     "ta": "ஆபரேட்டர் பிழை (வெளிநாட்டில் இருந்து வசிப்பவர்)"
+    },
+    "lead": {
+     "en": "The PoI-cum-DOB document from your enrolment is checked. Submit a self-declaration that the date of birth was entered wrongly by the operator.",
+     "ta": "சேர்க்கையின் போது கொடுத்த PoI மற்றும் பிறந்த தேதி ஆவணம் சரிபார்க்கப்படும். பிறந்த தேதி ஆபரேட்டரால் தவறாக உள்ளிடப்பட்டது என்ற சுய உறுதிமொழியைக் கொடுங்கள்."
+    }
+   },
+   "fraud3": {
+    "title": {
+     "en": "Likely to be rejected: enrolled under 5",
+     "ta": "நிராகரிக்கப்பட வாய்ப்பு: 5 வயதுக்குள் சேர்ந்தவர்"
+    },
+    "lead": {
+     "en": "You enrolled in the 0-5 category. The new date would make you older than 5 on the enrolment date. The SOP treats this as fraud: the request is rejected and Aadhaar may be deactivated.",
+     "ta": "நீங்கள் 0-5 பிரிவில் சேர்ந்தீர்கள். புதிய தேதிப்படி சேர்க்கை நாளில் உங்களுக்கு 5 வயதுக்கு மேல் ஆகிறது. SOP இதை மோசடியாகக் கருதும்: கோரிக்கை நிராகரிக்கப்பட்டு ஆதார் முடக்கப்படலாம்."
+    }
+   },
+   "fraud4": {
+    "title": {
+     "en": "Likely to be rejected: enrolled as 5 to 18",
+     "ta": "நிராகரிக்கப்பட வாய்ப்பு: 5-18 பிரிவில் சேர்ந்தவர்"
+    },
+    "lead": {
+     "en": "You enrolled in the 5-18 category. The new date would make you older than 18 on the enrolment date. The SOP treats this as fraud: the request is rejected and Aadhaar may be deactivated.",
+     "ta": "நீங்கள் 5-18 பிரிவில் சேர்ந்தீர்கள். புதிய தேதிப்படி சேர்க்கை நாளில் உங்களுக்கு 18 வயதுக்கு மேல் ஆகிறது. SOP இதை மோசடியாகக் கருதும்: கோரிக்கை நிராகரிக்கப்பட்டு ஆதார் முடக்கப்படலாம்."
+    }
+   },
+   "operator": {
+    "title": {
+     "en": "Operator error / typing mistake",
+     "ta": "ஆபரேட்டர் பிழை / தட்டச்சுப் பிழை"
+    },
+    "lead": {
+     "en": "Your Aadhaar date differs from the date in a document you submitted earlier, and you want the date shown in that document.",
+     "ta": "ஆதாரில் உள்ள தேதி, முன்பு கொடுத்த ஆவணத்தில் உள்ள தேதியிலிருந்து வேறுபடுகிறது; அந்த ஆவணத்தில் உள்ள தேதியையே விரும்புகிறீர்கள்."
+    }
+   },
+   "subsequent": {
+    "title": {
+     "en": "Second or later date-of-birth update",
+     "ta": "இரண்டாவது / அதற்குப் பிந்தைய பிறந்த தேதி மாற்றம்"
+    },
+    "lead": {
+     "en": "After the first update only an exceptional update is possible, with a Birth Certificate and an affidavit.",
+     "ta": "முதல் புதுப்பிப்புக்குப் பிறகு, பிறப்புச் சான்றிதழ் மற்றும் உறுதிமொழிப் பத்திரத்துடன் விதிவிலக்கான புதுப்பிப்பு மட்டுமே சாத்தியம்."
+    }
+   },
+   "first_declared_child": {
+    "title": {
+     "en": "Declared / approximate date: under 18",
+     "ta": "'declared / approximate' தேதி: 18 வயதுக்குக் கீழ்"
+    },
+    "lead": {
+     "en": "For children the Birth Certificate is the only document the SOP allows.",
+     "ta": "குழந்தைகளுக்கு SOP பிறப்புச் சான்றிதழை மட்டுமே அனுமதிக்கிறது."
+    }
+   },
+   "first_declared_nri_child": {
+    "title": {
+     "en": "Declared / approximate date: NRI under 18",
+     "ta": "'declared / approximate' தேதி: 18-க்குக் கீழ் உள்ள NRI"
+    },
+    "lead": {
+     "en": "NRI below 18: Birth Certificate or Indian Passport.",
+     "ta": "18 வயதுக்குக் கீழ் உள்ள NRI: பிறப்புச் சான்றிதழ் அல்லது இந்திய பாஸ்போர்ட்."
+    }
+   },
+   "first_declared_adult": {
+    "title": {
+     "en": "Declared / approximate date: 18 and above",
+     "ta": "'declared / approximate' தேதி: 18 மற்றும் மேல்"
+    },
+    "lead": {
+     "en": "Any one Proof of Date of Birth from the list. The SOP asks for no affidavit in this case.",
+     "ta": "பட்டியலில் உள்ள ஏதேனும் ஒரு பிறந்த தேதிச் சான்று. இந்த நிலையில் SOP உறுதிமொழிப் பத்திரம் கேட்கவில்லை."
+    }
+   },
+   "first_bc": {
+    "title": {
+     "en": "Date verified from a Birth Certificate",
+     "ta": "பிறப்புச் சான்றிதழ் மூலம் உறுதியான தேதி"
+    },
+    "lead": {
+     "en": "Only a corrected Birth Certificate with the same Birth Registration Number (BRN) from the same registrar is accepted, with an affidavit. Any other document, or a different BRN or registrar, is rejected.",
+     "ta": "அதே பிறப்புப் பதிவு எண் (BRN) மற்றும் அதே பதிவாளர் வழங்கிய திருத்தப்பட்ட பிறப்புச் சான்றிதழ் மட்டுமே, உறுதிமொழிப் பத்திரத்துடன் ஏற்கப்படும். வேறு ஆவணம், வேறு BRN அல்லது வேறு பதிவாளர் எனில் நிராகரிக்கப்படும்."
+    }
+   },
+   "first_other_adult": {
+    "title": {
+     "en": "Date verified from another document (18 and above)",
+     "ta": "வேறு ஆவணம் மூலம் உறுதியான தேதி (18 மற்றும் மேல்)"
+    },
+    "lead": {
+     "en": "Bring a corrected version of the same document, or a Birth Certificate, with an affidavit.",
+     "ta": "அதே ஆவணத்தின் திருத்தப்பட்ட பிரதி அல்லது பிறப்புச் சான்றிதழை, உறுதிமொழிப் பத்திரத்துடன் கொண்டு செல்லுங்கள்."
+    }
+   },
+   "first_other_child": {
+    "title": {
+     "en": "Date verified from another document (under 18)",
+     "ta": "வேறு ஆவணம் மூலம் உறுதியான தேதி (18-க்குக் கீழ்)"
+    },
+    "lead": {
+     "en": "The SOP gives no separate route for this case and allows only the Birth Certificate for children. The center decides.",
+     "ta": "இந்த நிலைக்குத் தனி வழியை SOP தரவில்லை; குழந்தைகளுக்குப் பிறப்புச் சான்றிதழை மட்டுமே அனுமதிக்கிறது. மையம் முடிவு செய்யும்."
+    }
+   },
+   "first_unsure": {
+    "title": {
+     "en": "Status of your Aadhaar date is not known",
+     "ta": "உங்கள் ஆதார் தேதியின் நிலை தெரியவில்லை"
+    },
+    "lead": {
+     "en": "The center can see whether your Aadhaar date is 'declared / approximate' or 'verified'. Every route is shown below.",
+     "ta": "உங்கள் ஆதார் தேதி 'declared / approximate' ஆ 'verified' ஆ என்பதை மையம் பார்க்க முடியும். அனைத்து வழிகளும் கீழே காட்டப்படுகின்றன."
+    }
+   }
+  },
+  "labels": {
+   "bcOnly": {
+    "en": "Birth Certificate (the only document allowed)",
+    "ta": "பிறப்புச் சான்றிதழ் (அனுமதிக்கப்படும் ஒரே ஆவணம்)"
+   },
+   "bcOrPassport": {
+    "en": "Birth Certificate or Indian Passport",
+    "ta": "பிறப்புச் சான்றிதழ் அல்லது இந்திய பாஸ்போர்ட்"
+   },
+   "pdb": {
+    "en": "Any ONE Proof of Date of Birth",
+    "ta": "ஏதேனும் ஒரு பிறந்த தேதிச் சான்று"
+   },
+   "correctedBC": {
+    "en": "Corrected Birth Certificate",
+    "ta": "திருத்தப்பட்ட பிறப்புச் சான்றிதழ்"
+   },
+   "oneOf": {
+    "en": "Any ONE of these",
+    "ta": "இவற்றில் ஏதேனும் ஒன்று"
+   },
+   "aff": {
+    "en": "Affidavit (also needed)",
+    "ta": "உறுதிமொழிப் பத்திரம் (இதுவும் தேவை)"
+   },
+   "selfDecl": {
+    "en": "Self-declaration",
+    "ta": "சுய உறுதிமொழி"
+   },
+   "selfDeclIf": {
+    "en": "If the document is no longer valid or you no longer have it",
+    "ta": "அந்த ஆவணம் செல்லாது அல்லது உங்களிடம் இல்லை எனில்"
+   },
+   "sameAgain": {
+    "en": "The same document you submitted earlier",
+    "ta": "முன்பு கொடுத்த அதே ஆவணம்"
+   },
+   "routeDeclared": {
+    "en": "If your date is 'declared / approximate'",
+    "ta": "உங்கள் தேதி 'declared / approximate' எனில்"
+   },
+   "routeBC": {
+    "en": "If it is verified from a Birth Certificate (bring both)",
+    "ta": "பிறப்புச் சான்றிதழ் மூலம் உறுதியானது எனில் (இரண்டும் தேவை)"
+   },
+   "routeOther": {
+    "en": "If it is verified from another document, 18 and above (corrected document or Birth Certificate, plus the affidavit)",
+    "ta": "வேறு ஆவணம் மூலம் உறுதியானது எனில், 18 மற்றும் மேல் (திருத்திய ஆவணம் அல்லது பிறப்புச் சான்றிதழ், கூடவே உறுதிமொழிப் பத்திரம்)"
+   },
+   "subsequentBC": {
+    "en": "Birth Certificate route",
+    "ta": "பிறப்புச் சான்றிதழ் வழி"
+   },
+   "reactivation": {
+    "en": "If your Aadhaar gets deactivated: reactivation",
+    "ta": "உங்கள் ஆதார் முடக்கப்பட்டால்: மீண்டும் இயக்க"
+   }
+  },
+  "items": {
+   "correctedBC": {
+    "name": {
+     "en": "Corrected Birth Certificate",
+     "ta": "திருத்தப்பட்ட பிறப்புச் சான்றிதழ்"
+    },
+    "note": {
+     "en": "Same Birth Registration Number (BRN) and issued by the same registrar as before.",
+     "ta": "முன்பிருந்த அதே பிறப்புப் பதிவு எண் (BRN); அதே பதிவாளர் வழங்கியது."
+    }
+   },
+   "sameDoc": {
+    "name": {
+     "en": "Corrected version of the same document",
+     "ta": "அதே ஆவணத்தின் திருத்தப்பட்ட பிரதி"
+    },
+    "note": {
+     "en": "Same authority, description, year and details, with only the date of birth corrected. It must be on the current list of valid date-of-birth documents. A marksheet from re-sitting the exam in another year is not the same document.",
+     "ta": "அதே அதிகாரி, விவரம், ஆண்டு; பிறந்த தேதி மட்டும் திருத்தப்பட்டிருக்க வேண்டும். தற்போதைய செல்லுபடியாகும் பிறந்த தேதி ஆவணப் பட்டியலில் இருக்க வேண்டும். வேறு ஆண்டில் மீண்டும் தேர்வெழுதிப் பெற்ற மதிப்பெண் சான்றிதழ் அதே ஆவணமாகாது."
+    }
+   },
+   "sameDocAgain": {
+    "name": {
+     "en": "The same document you submitted earlier",
+     "ta": "முன்பு கொடுத்த அதே ஆவணம்"
+    },
+    "note": {
+     "en": "Only if it is still on the current list of valid date-of-birth documents. UIDAI checks the document from your enrolment to confirm the operator error.",
+     "ta": "அது இன்னும் தற்போதைய செல்லுபடியாகும் பிறந்த தேதி ஆவணப் பட்டியலில் இருந்தால் மட்டும். ஆபரேட்டர் பிழையை உறுதிசெய்ய, சேர்க்கையின் போது கொடுத்த ஆவணத்தை UIDAI சரிபார்க்கும்."
+    }
+   },
+   "onlineBC": {
+    "name": {
+     "en": "Online-verifiable Birth Certificate",
+     "ta": "இணையத்தில் சரிபார்க்கக்கூடிய பிறப்புச் சான்றிதழ்"
+    },
+    "note": {
+     "en": "Not needed only where the registrar does not issue online-verifiable certificates.",
+     "ta": "பதிவாளர் இணையத்தில் சரிபார்க்கக்கூடிய சான்றிதழ் வழங்காத இடங்களில் மட்டும் தேவையில்லை."
+    }
+   }
+  },
+  "affidavits": {
+   "I": {
+    "en": "Affidavit, Annexure I (adults): date of birth update",
+    "ta": "உறுதிமொழிப் பத்திரம், இணைப்பு I (பெரியவர்): பிறந்த தேதி மாற்றம்"
+   },
+   "IA": {
+    "en": "Affidavit, Annexure IA (children, by parent/guardian): date of birth update",
+    "ta": "உறுதிமொழிப் பத்திரம், இணைப்பு IA (சிறுவர்; பெற்றோர்/பாதுகாவலர்): பிறந்த தேதி மாற்றம்"
+   },
+   "II": {
+    "en": "Self-declaration, Annexure II (adults): operator error / typing mistake",
+    "ta": "சுய உறுதிமொழி, இணைப்பு II (பெரியவர்): ஆபரேட்டர் / தட்டச்சுப் பிழை"
+   },
+   "IIA": {
+    "en": "Self-declaration, Annexure IIA (children, by parent/guardian): operator error / typing mistake",
+    "ta": "சுய உறுதிமொழி, இணைப்பு IIA (சிறுவர்; பெற்றோர்/பாதுகாவலர்): ஆபரேட்டர் / தட்டச்சுப் பிழை"
+   },
+   "III": {
+    "en": "Affidavit, Annexure III (adults): reactivation of Aadhaar",
+    "ta": "உறுதிமொழிப் பத்திரம், இணைப்பு III (பெரியவர்): ஆதார் மீண்டும் இயக்கம்"
+   },
+   "IIIA": {
+    "en": "Affidavit, Annexure IIIA (children, by parent/guardian): reactivation of Aadhaar",
+    "ta": "உறுதிமொழிப் பத்திரம், இணைப்பு IIIA (சிறுவர்; பெற்றோர்/பாதுகாவலர்): ஆதார் மீண்டும் இயக்கம்"
+   }
+  },
+  "noStampNote": {
+   "en": "Sign it. The SOP format does not ask for stamp paper.",
+   "ta": "கையொப்பமிடுங்கள். SOP படிவம் முத்திரைத் தாளைக் கேட்கவில்லை."
+  },
+  "rules": {
+   "age": {
+    "en": "Age is taken from the new (correct) date of birth: {age} years.",
+    "ta": "வயது புதிய (சரியான) பிறந்த தேதிப்படி எடுக்கப்பட்டது: {age} ஆண்டுகள்."
+   },
+   "limit": {
+    "en": "UIDAI allows the date of birth to be updated only once in a lifetime. A later update is exceptional and needs a Birth Certificate with an affidavit.",
+    "ta": "UIDAI பிறந்த தேதியை வாழ்நாளில் ஒரு முறை மட்டுமே புதுப்பிக்க அனுமதிக்கும். அதற்குப் பிந்தைய புதுப்பிப்பு விதிவிலக்கு; பிறப்புச் சான்றிதழ் மற்றும் உறுதிமொழிப் பத்திரம் தேவை."
+   },
+   "estimate": {
+    "en": "This is an automatic estimate. The center can see your Aadhaar record and makes the final decision.",
+    "ta": "இது தானியங்கி மதிப்பீடு. உங்கள் ஆதார் பதிவை மையம் பார்த்து இறுதி முடிவு செய்யும்."
+   },
+   "declaredBC": {
+    "en": "If your Aadhaar shows 'declared / approximate' but you gave a Birth Certificate earlier (as a date-of-birth or relationship proof), the center treats it as 'verified from Birth Certificate'.",
+    "ta": "உங்கள் ஆதாரில் 'declared / approximate' எனக் காட்டினாலும், முன்பு பிறப்புச் சான்றிதழைக் (பிறந்த தேதி அல்லது உறவுச் சான்றாக) கொடுத்திருந்தால், மையம் அதை 'பிறப்புச் சான்றிதழ் மூலம் உறுதியானது' எனக் கருதும்."
+   },
+   "woman": {
+    "en": "A woman whose name changed after marriage can use date-of-birth documents issued before marriage, with evidence of the name change (Aadhaar with the old name or a marriage certificate with both names).",
+    "ta": "திருமணத்திற்குப் பின் பெயர் மாறிய பெண், திருமணத்திற்கு முன் வழங்கிய பிறந்த தேதி ஆவணங்களை, பெயர் மாற்றச் சான்றுடன் (பழைய பெயருடன் ஆதார் அல்லது இரு பெயர்களும் உள்ள திருமணச் சான்றிதழ்) பயன்படுத்தலாம்."
+   },
+   "maybe3": {
+    "en": "Check the dates: depending on the exact dates you may have been older than 5 when you enrolled in the 0-5 category. If so, the request is rejected as fraud.",
+    "ta": "தேதிகளைச் சரிபாருங்கள்: சரியான தேதிகளைப் பொறுத்து, 0-5 பிரிவில் சேர்ந்தபோது உங்களுக்கு 5 வயதுக்கு மேல் இருந்திருக்கலாம். அப்படியெனில் கோரிக்கை மோசடியாக நிராகரிக்கப்படும்."
+   },
+   "maybe4": {
+    "en": "Check the dates: depending on the exact dates you may have been older than 18 when you enrolled in the 5-18 category. If so, the request is rejected as fraud.",
+    "ta": "தேதிகளைச் சரிபாருங்கள்: சரியான தேதிகளைப் பொறுத்து, 5-18 பிரிவில் சேர்ந்தபோது உங்களுக்கு 18 வயதுக்கு மேல் இருந்திருக்கலாம். அப்படியெனில் கோரிக்கை மோசடியாக நிராகரிக்கப்படும்."
+   },
+   "noYear": {
+    "en": "If your Aadhaar was made when you were under 5 (or under 18) and the new date would make you older than that on the enrolment date, the request is rejected as fraud. Enter the enrolment year to check this.",
+    "ta": "உங்கள் ஆதார் 5 வயதுக்குள் (அல்லது 18-க்குள்) இருந்தபோது எடுக்கப்பட்டு, புதிய தேதிப்படி சேர்க்கை நாளில் அதைவிட அதிக வயது ஆகுமெனில் கோரிக்கை மோசடியாக நிராகரிக்கப்படும். இதைச் சரிபார்க்க சேர்க்கை ஆண்டை உள்ளிடுங்கள்."
+   },
+   "reactivate": {
+    "en": "Reactivation is done through the Regional Office at an Aadhaar Seva Kendra or a government centre it designates: full biometric update (face, iris, fingers), an online-verifiable Birth Certificate and an affidavit.",
+    "ta": "மீண்டும் இயக்குதல், மண்டல அலுவலகம் வழியாக ஆதார் சேவா கேந்திரா அல்லது அது குறிப்பிடும் அரசு மையத்தில்: முழு பயோமெட்ரிக் புதுப்பிப்பு (முகம், கருவிழி, விரல்கள்), இணையத்தில் சரிபார்க்கக்கூடிய பிறப்புச் சான்றிதழ் மற்றும் உறுதிமொழிப் பத்திரம்."
+   },
+   "nri": {
+    "en": "NRIs follow the same rules, except that an NRI below 18 may use a Birth Certificate or an Indian Passport.",
+    "ta": "NRI-களுக்கும் இதே விதிகள்; ஆனால் 18-க்குக் கீழ் உள்ள NRI பிறப்புச் சான்றிதழ் அல்லது இந்திய பாஸ்போர்ட் பயன்படுத்தலாம்."
+   },
+   "source": {
+    "en": "Source: UIDAI SOP for date-of-birth update, 24 Dec 2025.",
+    "ta": "ஆதாரம்: UIDAI பிறந்த தேதி திருத்த SOP, 24 டிச 2025."
+   }
+  }
  }
 }

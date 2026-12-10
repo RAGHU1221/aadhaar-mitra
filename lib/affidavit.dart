@@ -1,9 +1,9 @@
 /// Text of the UIDAI name-update affidavits (SOP Annexures B to F), prefilled with the names.
 /// Pure Dart (no PDF code) so it can be unit tested.
 class AffidavitSpec {
-  final String letter, annexure, title, opening, verification, footer, filename;
-  final List<String> subtitle, items;
-  final bool nonEnglish;
+  final String letter, annexure, title, opening, verification, footer, filename, signLabel;
+  final List<String> subtitle, items, romanItems, tail;
+  final bool nonEnglish, showDate;
   const AffidavitSpec({
     required this.letter,
     required this.annexure,
@@ -15,6 +15,10 @@ class AffidavitSpec {
     required this.footer,
     required this.filename,
     required this.nonEnglish,
+    this.romanItems = const [],
+    this.tail = const [],
+    this.signLabel = 'Deponent',
+    this.showDate = false,
   });
 }
 
@@ -147,6 +151,148 @@ class Affidavit {
           'This affidavit may be signed and attested in the presence of a Judicial Magistrate or Executive Magistrate/Notary Public',
       filename: file,
       nonEnglish: nonEnglish,
+    );
+  }
+
+  static String _d(DateTime d) =>
+      '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
+
+  /// Date-of-birth forms of UIDAI's DoB SOP (24 Dec 2025):
+  /// I / IA update affidavit, II / IIA operator-error self-declaration, III / IIIA reactivation.
+  static AffidavitSpec buildDob(String letter,
+      {required DateTime oldDob, required DateTime newDob, required bool updatedBefore}) {
+    const l = _line;
+    final o = _d(oldDob), n = _d(newDob);
+    final child = letter.endsWith('A');
+    final base = child ? letter.substring(0, letter.length - 1) : letter;
+    const opening =
+        'I, $l S/D/W/o $l, resident of $l holding Aadhaar number $l, do hereby solemnly affirm and declare as under:-';
+    const stampUpdate =
+        '(Applicable for cases where the DoB is verified in Aadhaar. To be printed on non-judicial stamp paper of minimum value of Rs. 10)';
+    const stampPlain = '(To be printed on non-judicial stamp paper of minimum value of Rs. 10)';
+    const attest =
+        'This affidavit may be signed and attested in presence of a Judicial Magistrate or Executive Magistrate/Notary Public';
+    final times = updatedBefore ? '$l (never/ once/ more than once)' : 'never';
+    final resident = base == 'III'
+        ? 'That I am resident of the above said address.'
+        : 'That I am the resident of the above said address.';
+    final guardian = 'That I am parent/legal guardian of the $l holding Aadhaar number $l.';
+    const declare =
+        'I hereby declare that all the information mentioned above is true to the best of my knowledge. In case of any discrepancies, the undersigned will be held responsible.';
+    const declare2 =
+        'I hereby declare that all the information mentioned above is true to the best of my knowledge. In case of any discrepancies if arises, the undersigned will be held responsible.';
+    const fraudNote =
+        'fraudulent/false/forged/non-genuine or %WHO% was not entitled for the said document';
+
+    late final String title, annexure, sign;
+    late final List<String> subtitle, roman, tail;
+    var footer = attest;
+
+    if (base == 'I') {
+      title = 'Affidavit for date of birth updation';
+      subtitle = [stampUpdate];
+      sign = child
+          ? 'Name & Signature of Parent /Guardian of Minor (Deponent)'
+          : 'Name & Signature of Resident (Deponent)';
+      annexure = child ? 'Annexure IA (for children)' : 'Annexure I (for adults)';
+      roman = child
+          ? [
+              resident,
+              guardian,
+              'That correct date of birth of my child/ ward is $n.',
+              'That the earlier recorded date of birth in Aadhaar of my child/ward is $o based on $l document submitted by me.',
+              'That I have $times updated my child/ward date of birth in Aadhaar.',
+              'That birth certificate of my child/ward is being provided in support of DoB update request.',
+              'That I wish to get my child/ward date of birth updated in the Aadhaar as $n, for which I am submitting his/her birth certificate as proof of date of birth.',
+              'That I further undertake that my child/ward shall not be eligible for any further updation of date of birth in Aadhaar.',
+            ]
+          : [
+              resident,
+              'That my correct date of birth is $n.',
+              'That the earlier recorded date of birth in Aadhaar is $o based on $l document submitted by me.',
+              'That I have $times updated my date of birth in Aadhaar.',
+              'That currently a corrected version of the same document as mentioned in (iii) above / birth certificate (choose as applicable) is being provided in support of DoB update request.',
+              'That I wish to get my date of birth updated in the Aadhaar as $n, for which I am submitting $l as proof of date of birth.',
+              'That I further undertake that I shall not be eligible for any further updation of my date of birth in Aadhaar.',
+            ];
+      tail = [
+        'I undertake that if the document submitted as proof of date of birth is found to be ${fraudNote.replaceAll('%WHO%', child ? 'my child/ward' : 'I')}, ${child ? 'the Aadhaar number of my child/ward' : 'my Aadhaar number'} may be deactivated as per Regulation 28 of the Aadhaar (Enrolment and Update) Regulations, 2016 and I shall be liable to be prosecuted under provisions of the applicable law.',
+        declare,
+      ];
+    } else if (base == 'II') {
+      title = 'Self-Declaration requesting DoB update for correcting operator error / typographical mistake';
+      subtitle = [];
+      footer = '';
+      sign = child ? 'Name & Signature of Parent /Guardian of Minor' : 'Name & Signature of Resident';
+      annexure = child ? 'Annexure IIA (for children)' : 'Annexure II (for adults)';
+      roman = child
+          ? [
+              resident,
+              guardian,
+              'That I had earlier submitted a valid document- $l, bearing number $l, dated $l while enrolment / update through EID number $l, as proof of date of birth for updating date of birth of my child/ward in Aadhaar.',
+              'That the date of birth of my child/ward was wrongly mentioned as $o in Aadhaar, while the date of birth mentioned in the submitted valid document was $n, which is indeed the correct date of birth of my child/ward.',
+              'That I do not have possession of earlier submitted proof of date of birth document/ the document then submitted is no longer a valid proof of date of birth. (choose applicable)',
+            ]
+          : [
+              resident,
+              'That I had earlier submitted a valid document- $l, bearing number $l, dated $l while enrolment / update through EID number $l, as proof of date of birth for updating my date of birth in Aadhaar.',
+              'That the date of birth was incorrectly mentioned as $o in Aadhaar, while the date of birth mentioned in the submitted valid document was $n, which is indeed my correct date of birth.',
+              'That I do not have possession of earlier submitted proof of date of birth document/ the document then submitted is no longer a valid proof of date of birth. (choose applicable)',
+            ];
+      tail = [
+        child
+            ? 'I request UIDAI to update date of birth of my child / ward based on previously submitted and then valid proof of date of birth document.'
+            : 'I request UIDAI to update my date of birth based on previously submitted and then valid proof of date of birth document.',
+        'I undertake that if the earlier document submitted as proof of date of birth is found to be ${fraudNote.replaceAll('%WHO%', child ? 'my child/ward' : 'I')}, ${child ? 'Aadhaar number of my child/ward' : 'my Aadhaar number'} may be deactivated as per Regulation 28 of the Aadhaar (Enrolment and Update) Regulations, 2016.',
+        declare2,
+      ];
+    } else {
+      title = 'Affidavit for reactivation of Aadhaar';
+      subtitle = [stampPlain];
+      sign = child
+          ? 'Name & Signature of Parent /Guardian of Minor (Deponent)'
+          : 'Name & Signature of Resident (Deponent)';
+      annexure = child ? 'Annexure IIIA (for children)' : 'Annexure III (for adults)';
+      roman = child
+          ? [
+              resident,
+              guardian,
+              'That I had earlier submitted an invalid document- $l, bearing number $l, dated $l or provided false information, while enrolment/update through EID number $l, as proof of date of birth of my child/ward.',
+              'That I understand and accept that submission of such invalid document and false information is a violation of law and legal action may be taken against me for the same under Aadhaar Act and/or any other applicable laws.',
+              'That I sincerely regret this act and tenders an unconditional apology and ensures that such mistake shall not be repeated.',
+              'That I humbly seek pardon and request UIDAI to kindly reactivate my child/ward Aadhaar number $l to enable its continued usage.',
+              'That I undertake to submit only genuine, correct and verifiable proof of date of birth document $l in support of my request to reactivate my child/ward Aadhaar.',
+              'That I further undertake that my child/ward shall not be eligible for any further updation of date of birth in Aadhaar.',
+            ]
+          : [
+              resident,
+              'That I had earlier submitted an invalid document - $l, bearing number $l, dated $l and provided false information, while enrolment/update through EID number $l, as proof of date of birth.',
+              'That I understand and accept that submission of such invalid document and false information is a violation of law and legal action may be taken against me for the same under Aadhaar Act and/or any other applicable laws.',
+              'That I sincerely regret this act and tenders an unconditional apology and ensures that such mistake shall not be repeated.',
+              'That I humbly seek pardon and request UIDAI to kindly reactivate my Aadhaar number $l to enable its continued usage.',
+              'That I undertake to submit only genuine, correct and verifiable proof of date of birth document $l in support of my request to reactivate my Aadhaar.',
+              'That I further undertake that I shall not be eligible for any further updation of my date of birth in Aadhaar.',
+            ];
+      tail = [
+        'I undertake that if the document submitted as proof of date of birth is found to be ${fraudNote.replaceAll('%WHO%', child ? 'my child/ward' : 'I')}, ${child ? 'Aadhaar number of my child/ward' : 'my Aadhaar number'} may again be deactivated as per Regulation 28 of the Aadhaar (Enrolment and Update) Regulations, 2016 and I shall be liable to be prosecuted under provisions of the applicable laws.',
+        declare2,
+      ];
+    }
+    return AffidavitSpec(
+      letter: letter,
+      annexure: annexure,
+      title: title,
+      subtitle: subtitle,
+      opening: opening,
+      items: const [],
+      romanItems: roman,
+      tail: tail,
+      verification: '',
+      footer: footer,
+      filename: 'Aadhaar_DOB_Affidavit_Annexure_$letter.pdf',
+      nonEnglish: false,
+      signLabel: sign,
+      showDate: true,
     );
   }
 }
