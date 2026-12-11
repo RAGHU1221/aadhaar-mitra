@@ -34,10 +34,6 @@ jobs:
               mavenCentral()
             }
           }
-          allprojects {
-            buildscript.repositories { maven { url = uri(mirror) } }
-            repositories { maven { url = uri(mirror) } }
-          }
           GRADLE
           cat >> ~/.gradle/gradle.properties <<'PROPS'
           org.gradle.internal.http.connectionTimeout=60000
