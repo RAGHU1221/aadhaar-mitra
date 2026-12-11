@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'affidavit.dart';
+import 'affidavit_form.dart';
 import 'affidavit_pdf.dart';
 import 'dob_engine.dart';
 import 'query_engine.dart';
@@ -58,17 +59,30 @@ class _DobCheckCardState extends State<DobCheckCard> {
     );
   }
 
+  /// Opens the fill-in form for the affidavit; the PDF is made when the form is submitted.
   Future<void> _download(String letter) async {
     final i = _input();
     if (i == null) return;
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await shareAffidavit(Affidavit.buildDob(letter,
-          oldDob: i.oldDob, newDob: i.newDob, updatedBefore: i.updatedBefore));
-    } catch (_) {
-      messenger.showSnackBar(SnackBar(
-          content: Text(widget.ta ? 'PDF உருவாக்க முடியவில்லை.' : 'Could not create the PDF.')));
-    }
+    final title = Affidavit.buildDob(letter,
+            oldDob: i.oldDob, newDob: i.newDob, updatedBefore: i.updatedBefore)
+        .annexure;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => AffidavitFormScreen(
+        letter: letter,
+        title: title,
+        ta: widget.ta,
+        prefill: AffidavitFields.prefillDob(letter, updatedBefore: i.updatedBefore, status: i.status),
+        onCreate: (values) async {
+          final spec = Affidavit.buildDob(letter,
+              oldDob: i.oldDob, newDob: i.newDob, updatedBefore: i.updatedBefore, values: values);
+          await shareAffidavit(spec);
+          if (!spec.nonEnglish) return null;
+          return widget.ta
+              ? 'ஆங்கிலம் அல்லாத எழுத்துகள் வெற்றிடமாக விடப்பட்டன. ஆங்கிலப் பெரிய எழுத்துகளில் உள்ளிடுங்கள்.'
+              : 'Entries in other scripts were left blank. Type them in English block letters.';
+        },
+      ),
+    ));
   }
 
   Widget _pill(String label, bool on, VoidCallback tap) => Keycap(label,

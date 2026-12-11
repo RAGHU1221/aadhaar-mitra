@@ -39,4 +39,113 @@ void main() {
       expect(all.runes.every((r) => r < 256), isTrue, reason: 'Annexure $l');
     }
   });
+
+  test('typed details fill every blank of Annexure B', () {
+    final a = Affidavit.build('B',
+        oldName: 'RAMSH KUMAR',
+        newName: 'RAMESH KUMAR',
+        minor: false,
+        values: {
+          'name': 'RAMESH KUMAR',
+          'rel': 'S/o',
+          'relName': 'MOHAN KUMAR',
+          'addr': '12 Main Road,\nChengalpattu',
+          'aadhaar': '123456789012',
+          'place': 'Chengalpattu',
+          'date': '2026-12-10',
+        });
+    expect(a.opening, contains('I, Shri/Smt./Ms. RAMESH KUMAR, S/o MOHAN KUMAR, resident of 12 Main Road, Chengalpattu'));
+    expect(a.items[0], contains('1234 5678 9012'));
+    expect(a.verification, contains('Verified at Chengalpattu on this 10 day of December 2026'));
+    expect(a.opening.contains('____'), isFalse);
+  });
+
+  test('an incomplete Aadhaar number stays a blank line', () {
+    final a = Affidavit.build('B',
+        oldName: 'A', newName: 'B', minor: false, values: {'aadhaar': '1234'});
+    expect(a.items[0], contains('____'));
+  });
+
+  test('Annexure D uses the chosen reason, dates and surnames', () {
+    final a = Affidavit.build('D',
+        oldName: 'Amisha Patel',
+        newName: 'Amisha Singh',
+        minor: false,
+        values: {
+          'name': 'Amisha Singh',
+          'dOf': 'Ramesh Patel',
+          'wOf': 'Karan Singh',
+          'addr': 'Chennai',
+          'eventType': 'marriage',
+          'eventDate': '2024-02-14',
+          'oldSurname': 'Patel',
+          'newSurname': 'Singh',
+        });
+    expect(a.opening, contains('D/o Ramesh Patel, W/o Karan Singh'));
+    expect(a.items[1], contains('prior to marriage was Amisha Patel'));
+    expect(a.items[2], contains('my marriage solemnized on 14/02/2024'));
+    expect(a.items[3], contains('replacing my earlier surname Patel with my present surname Singh'));
+    expect(a.items[5], contains('solely on account of marriage'));
+  });
+
+  test('minor forms use the chosen role and the minor\'s own details', () {
+    final a = Affidavit.build('C',
+        oldName: 'RAMSH',
+        newName: 'RAMESH',
+        minor: true,
+        values: {'name': 'MOHAN', 'role': 'mother', 'minorName': 'RAMESH', 'minorAadhaar': '999988887777'});
+    expect(a.opening, contains('being the mother of minor RAMESH'));
+    expect(a.items[0], contains('9999 8888 7777'));
+  });
+
+  test('date-of-birth forms use the typed document, times and dates', () {
+    final a = Affidavit.buildDob('I',
+        oldDob: DateTime(1995, 1, 1),
+        newDob: DateTime(1992, 8, 14),
+        updatedBefore: false,
+        values: {
+          'name': 'RAMESH',
+          'rel': 'S/o',
+          'relName': 'MOHAN',
+          'addr': 'Chennai',
+          'aadhaar': '123456789012',
+          'basisDoc': 'Birth Certificate',
+          'times': 'never',
+          'proofDoc': 'Corrected Birth Certificate',
+          'date': '2026-12-10',
+        });
+    expect(a.opening, contains('I, RAMESH S/o MOHAN, resident of Chennai holding Aadhaar number 1234 5678 9012'));
+    expect(a.romanItems[2], contains('based on Birth Certificate document'));
+    expect(a.romanItems[5], contains('submitting Corrected Birth Certificate as proof'));
+    expect(a.dateText, '10/12/2026');
+    final ii = Affidavit.buildDob('II',
+        oldDob: DateTime(1995, 1, 1),
+        newDob: DateTime(1992, 8, 14),
+        updatedBefore: false,
+        values: {'docName': 'SSLC Marksheet', 'docNo': 'A123', 'docDate': '2010-05-20', 'eid': '1234', 'lost': 'lost'});
+    expect(ii.romanItems[1], contains('SSLC Marksheet, bearing number A123, dated 20/05/2010'));
+    expect(ii.romanItems[3], 'That I do not have possession of earlier submitted proof of date of birth document.');
+  });
+
+  test('every annexure has a field list with the key details', () {
+    for (final l in ['B', 'C', 'D', 'E', 'F', 'I', 'IA', 'II', 'IIA', 'III', 'IIIA']) {
+      final keys = AffidavitFields.forLetter(l).map((f) => f.key).toList();
+      expect(keys, contains('name'), reason: l);
+      expect(keys, contains('addr'), reason: l);
+      expect(keys, contains('date'), reason: l);
+    }
+    expect(AffidavitFields.forLetter('C').map((f) => f.key), contains('minorAadhaar'));
+    expect(AffidavitFields.forLetter('IIA').map((f) => f.key), containsAll(['eid', 'docNo', 'lost']));
+    expect(AffidavitFields.forLetter('E').map((f) => f.key), contains('aadhaar'));
+  });
+
+  test('prefill uses the checked names and dates', () {
+    expect(AffidavitFields.prefillName('B', 'RAMSH', 'RAMESH'), {'name': 'RAMESH'});
+    expect(AffidavitFields.prefillName('C', 'RAMSH', 'RAMESH'), {'minorName': 'RAMESH'});
+    expect(AffidavitFields.prefillName('D', 'Amisha Patel', 'Amisha Singh'),
+        {'name': 'Amisha Singh', 'oldSurname': 'Patel', 'newSurname': 'Singh'});
+    expect(AffidavitFields.prefillDob('I', updatedBefore: false, status: 'bc'),
+        {'times': 'never', 'basisDoc': 'Birth Certificate'});
+  });
 }
+

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'affidavit.dart';
+import 'affidavit_form.dart';
 import 'affidavit_pdf.dart';
 import 'name_engine.dart';
 import 'query_engine.dart';
@@ -31,22 +32,26 @@ class _NameCheckCardState extends State<NameCheckCard> {
     ['g', 'Regional-language error', 'பிராந்திய மொழிப் பிழை'],
   ];
 
+  /// Opens the fill-in form for the affidavit; the PDF is made when the form is submitted.
   Future<void> _download(String letter) async {
-    final ta = widget.ta;
-    final spec = Affidavit.build(letter, oldName: _old.text, newName: _new.text, minor: _minor);
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await shareAffidavit(spec);
-      if (spec.nonEnglish) {
-        messenger.showSnackBar(SnackBar(
-            content: Text(ta
-                ? 'பெயர்களை ஆங்கிலப் பெரிய எழுத்துகளில் உள்ளிட்டால் படிவத்தில் நிரப்பப்படும்; இப்போது வெற்றிடங்கள் விடப்பட்டுள்ளன.'
-                : 'Names in other scripts are left blank. Type them in English block letters to prefill.')));
-      }
-    } catch (_) {
-      messenger.showSnackBar(SnackBar(
-          content: Text(ta ? 'PDF உருவாக்க முடியவில்லை.' : 'Could not create the PDF.')));
-    }
+    final title = Affidavit.build(letter, oldName: _old.text, newName: _new.text, minor: _minor).annexure;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => AffidavitFormScreen(
+        letter: letter,
+        title: title,
+        ta: widget.ta,
+        prefill: AffidavitFields.prefillName(letter, _old.text, _new.text),
+        onCreate: (values) async {
+          final spec = Affidavit.build(letter,
+              oldName: _old.text, newName: _new.text, minor: _minor, values: values);
+          await shareAffidavit(spec);
+          if (!spec.nonEnglish) return null;
+          return widget.ta
+              ? 'ஆங்கிலம் அல்லாத எழுத்துகள் வெற்றிடமாக விடப்பட்டன. ஆங்கிலப் பெரிய எழுத்துகளில் உள்ளிடுங்கள்.'
+              : 'Entries in other scripts were left blank. Type them in English block letters.';
+        },
+      ),
+    ));
   }
 
   @override

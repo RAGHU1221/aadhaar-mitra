@@ -23,7 +23,7 @@ Future<Uint8List> buildAffidavitPdf(AffidavitSpec s) async {
 
   pw.Widget sign() => s.showDate
       ? pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
-          pw.Text('Date', style: bold),
+          pw.Text(s.dateText.isEmpty ? 'Date' : 'Date: ${s.dateText}', style: bold),
           pw.Text(s.signLabel, style: bold),
         ])
       : pw.Align(alignment: pw.Alignment.centerRight, child: pw.Text(s.signLabel, style: body));
