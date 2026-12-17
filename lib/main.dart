@@ -131,7 +131,7 @@ class _ShellState extends State<Shell> {
     final pages = <Widget>[
       DocumentsScreen(widget.engine, _ta),
       CentersScreen(widget.book, _ta),
-      QueryScreen(widget.engine, _ta),
+      QueryScreen(widget.engine, widget.book, _ta),
     ];
     return PopScope(
       // Back button: first return to the Documents tab, then leave the app.

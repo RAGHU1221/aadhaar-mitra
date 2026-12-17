@@ -7,9 +7,9 @@ void main() {
   int count(String d) => book.districts.firstWhere((x) => x.nameEn == d).centers.length;
 
   test('all centers from the district Excel files are loaded', () {
-    expect(book.districts.length, 18);
-    expect(book.total, 1360);
-    expect(book.asOf, '2026-12-09');
+    expect(book.districts.length, 38);
+    expect(book.total, 2913);
+    expect(book.asOf, '2026-12-17');
     expect(book.source, contains('Bhuvan'));
   });
 
@@ -36,9 +36,8 @@ void main() {
     expect(keys.toSet().length, keys.length);
   });
 
-  test('districts without a list are reported, with Tamil names', () {
-    expect(book.notAdded.length, 20);
-    expect(book.notAdded.any((d) => d.en == 'Chengalpattu' && d.ta == 'செங்கல்பட்டு'), isTrue);
+  test('every district has a list and a Tamil name', () {
+    expect(book.notAdded, isEmpty);
     expect(book.districts.every((d) => d.nameTa.isNotEmpty && d.nameTa != d.nameEn), isTrue);
   });
 
@@ -67,8 +66,8 @@ void main() {
     expect(AadhaarCenter.kindOf('BSNL- Aadhaar Centre'), 'other');
     final byKind = {for (final k in AadhaarCenter.kinds) k: book.search(kind: k).length};
     expect(byKind.values.fold(0, (a, b) => a + b), book.total);
-    expect(byKind['post'], 440);
-    expect(byKind['uidai'], 14);
+    expect(byKind['post'], 955);
+    expect(byKind['uidai'], 28);
   });
 
   test('map query and copy text carry the full address', () {

@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'centers.dart';
+import 'centers_screen.dart';
+import 'place_query.dart';
 import 'query_engine.dart';
 import 'ui.dart';
 
 class QueryScreen extends StatefulWidget {
   final QueryEngine engine;
+  final CenterBook book;
   final bool ta;
-  const QueryScreen(this.engine, this.ta, {super.key});
+  const QueryScreen(this.engine, this.book, this.ta, {super.key});
 
   @override
   State<QueryScreen> createState() => _QueryScreenState();
@@ -17,6 +21,8 @@ class _QueryScreenState extends State<QueryScreen> {
   final _queries = <String>[];
   final _ready = <int>{}; // queries whose answer has "arrived"
   final _ticked = <String>{};
+  final _shown = <int, int>{}; // centers on screen for each place query
+  late final _places = PlaceQuery(widget.book);
 
   String get _lang => widget.ta ? 'ta' : 'en';
 
@@ -48,6 +54,38 @@ class _QueryScreenState extends State<QueryScreen> {
   void _toggle(String k) =>
       setState(() => _ticked.contains(k) ? _ticked.remove(k) : _ticked.add(k));
 
+  Widget _answer(int i, bool ta) {
+    final place = _places.find(_queries[i]);
+    if (place == null) {
+      return AnswerCard(
+        key: ValueKey('a$i'),
+        a: widget.engine.ask(_queries[i], lang: _lang),
+        ta: ta,
+        keyPrefix: 'q$i',
+        ticked: _ticked,
+        onToggle: _toggle,
+        onChip: (c) => _send(c.query),
+      );
+    }
+    final total = place.centers.length;
+    final shown = _shown[i] ?? 10;
+    return Column(key: ValueKey('a$i'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      PaperCard(
+        child: Text(
+            total == 0
+                ? (ta
+                    ? '${place.label}: பொருந்தும் மையம் இல்லை.'
+                    : '${place.label}: no matching centers.')
+                : (ta ? '${place.label}: $total மையங்கள்' : '${place.label}: $total centers'),
+            style: const TextStyle(color: kInk, fontWeight: FontWeight.w700)),
+      ),
+      for (final c in place.centers.take(shown)) CenterCard(c, ta),
+      if (total > shown)
+        Keycap(ta ? 'மேலும் காட்டு (${total - shown})' : 'Show more (${total - shown})',
+            onTap: () => setState(() => _shown[i] = shown + 10)),
+    ]);
+  }
+
   @override
   void dispose() {
     _text.dispose();
@@ -71,8 +109,8 @@ class _QueryScreenState extends State<QueryScreen> {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(
                         ta
-                            ? 'ஆதார் ஆவணங்கள் பற்றிக் கேளுங்கள். UIDAI பட்டியலிலிருந்து உடனே பதில் வரும்.'
-                            : 'Ask about Aadhaar documents. Answers come instantly from the UIDAI list.',
+                            ? 'ஆதார் ஆவணங்கள் பற்றிக் கேளுங்கள். மையங்களுக்கு பின்கோடு, ஊர், வட்டம் அல்லது மாவட்டம் உள்ளிடுங்கள்.'
+                            : 'Ask about Aadhaar documents, or type a pincode, village, taluk or district to see its centers.',
                         style: const TextStyle(color: kInk, fontSize: 14)),
                     const SizedBox(height: 12),
                     ChipWrap(widget.engine.starters(_lang), (c) => _send(c.query)),
@@ -110,15 +148,7 @@ class _QueryScreenState extends State<QueryScreen> {
                   duration: ms(context, 300),
                   layoutBuilder: topStackLayout,
                   child: _ready.contains(i)
-                      ? AnswerCard(
-                          key: ValueKey('a$i'),
-                          a: widget.engine.ask(_queries[i], lang: _lang),
-                          ta: ta,
-                          keyPrefix: 'q$i',
-                          ticked: _ticked,
-                          onToggle: _toggle,
-                          onChip: (c) => _send(c.query),
-                        )
+                      ? _answer(i, ta)
                       : TypingDots(key: ValueKey('t$i')),
                 ),
               ),

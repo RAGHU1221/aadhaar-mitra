@@ -9,7 +9,7 @@ import collections, glob, json, os, re, sys
 from openpyxl import load_workbook
 
 # Spelling variants that the source uses for the same district
-MERGE = {'Tirupathur': 'Tirupattur', 'Viluppuram': 'Villupuram'}
+MERGE = {'Kanyakumari': 'Kanniyakumari', 'Tirupathur': 'Tirupattur', 'Viluppuram': 'Villupuram'}
 
 # All 38 districts of Tamil Nadu: English (as in the source) -> Tamil
 TN = {

@@ -72,7 +72,7 @@ class _CentersScreenState extends State<CentersScreen> {
         if (i == 0) return _header(ta, book, dist, results.length);
         if (i == results.length + 1) return _footer(ta, book);
         final c = results[i - 1];
-        return AppearIn(key: ValueKey(c.id), delayMs: ((i - 1) % 6) * 50, child: _card(c, ta));
+        return AppearIn(key: ValueKey(c.id), delayMs: ((i - 1) % 6) * 50, child: CenterCard(c, ta));
       },
     );
   }
@@ -163,8 +163,16 @@ class _CentersScreenState extends State<CentersScreen> {
               style: const TextStyle(color: kSoft, fontSize: 11)),
         ]),
       );
+}
 
-  Widget _card(AadhaarCenter c, bool ta) {
+/// One center with Directions and Copy address. Used here and on the Ask tab.
+class CenterCard extends StatelessWidget {
+  final AadhaarCenter c;
+  final bool ta;
+  const CenterCard(this.c, this.ta, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return PaperCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(c.name, style: const TextStyle(color: kInk, fontSize: 15, fontWeight: FontWeight.w700)),
