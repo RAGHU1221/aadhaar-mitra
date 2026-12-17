@@ -14,7 +14,7 @@ void main() {
     final a = Affidavit.build('E',
         oldName: 'Jagdish Singh urf Jagga', newName: 'Jagdish Singh', minor: false);
     expect(a.items[1], contains('Jagdish Singh urf or alias Jagga'));
-    expect(a.items[2], contains('retain the name Jagdish Singh'));
+    expect(a.items[2], contains('retain the name JAGDISH SINGH'));
     expect(a.items[2], contains('discontinue the use of Jagga'));
   });
 
@@ -31,10 +31,11 @@ void main() {
     expect(a.items[2], contains('____'));
   });
 
-  test('all forms use Rs. 10 stamp paper wording and plain ASCII-safe text', () {
+  test('stamp-paper layout: no instruction line printed, Rs. 10 kept as a note, plain ASCII-safe text', () {
     for (final l in ['B', 'C', 'D', 'E', 'F']) {
       final a = Affidavit.build(l, oldName: 'OLD NAME', newName: 'NEW NAME', minor: l == 'C' || l == 'F');
-      expect(a.subtitle.join(' '), contains('Rs. 10'));
+      expect(a.subtitle.join(' ').toLowerCase().contains('stamp paper'), isFalse);
+      expect(a.stampNote, contains('Rs. 10'));
       final all = [a.opening, ...a.items, a.verification, a.footer].join(' ');
       expect(all.runes.every((r) => r < 256), isTrue, reason: 'Annexure $l');
     }
@@ -54,7 +55,7 @@ void main() {
           'place': 'Chengalpattu',
           'date': '2026-12-10',
         });
-    expect(a.opening, contains('I, Shri/Smt./Ms. RAMESH KUMAR, S/o MOHAN KUMAR, resident of 12 Main Road, Chengalpattu'));
+    expect(a.opening, contains('I, Shri/Smt./Ms. RAMESH KUMAR, S/o MOHAN KUMAR, resident of 12 MAIN ROAD, CHENGALPATTU'));
     expect(a.items[0], contains('1234 5678 9012'));
     expect(a.verification, contains('Verified at Chengalpattu on this 10 day of December 2026'));
     expect(a.opening.contains('____'), isFalse);
@@ -81,10 +82,10 @@ void main() {
           'oldSurname': 'Patel',
           'newSurname': 'Singh',
         });
-    expect(a.opening, contains('D/o Ramesh Patel, W/o Karan Singh'));
+    expect(a.opening, contains('D/o RAMESH PATEL, W/o KARAN SINGH'));
     expect(a.items[1], contains('prior to marriage was Amisha Patel'));
     expect(a.items[2], contains('my marriage solemnized on 14/02/2024'));
-    expect(a.items[3], contains('replacing my earlier surname Patel with my present surname Singh'));
+    expect(a.items[3], contains('replacing my earlier surname PATEL with my present surname SINGH'));
     expect(a.items[5], contains('solely on account of marriage'));
   });
 
@@ -114,7 +115,7 @@ void main() {
           'proofDoc': 'Corrected Birth Certificate',
           'date': '2026-12-10',
         });
-    expect(a.opening, contains('I, RAMESH S/o MOHAN, resident of Chennai holding Aadhaar number 1234 5678 9012'));
+    expect(a.opening, contains('I, RAMESH S/o MOHAN, resident of CHENNAI holding Aadhaar number 1234 5678 9012'));
     expect(a.romanItems[2], contains('based on Birth Certificate document'));
     expect(a.romanItems[5], contains('submitting Corrected Birth Certificate as proof'));
     expect(a.dateText, '10/12/2026');
@@ -143,9 +144,28 @@ void main() {
     expect(AffidavitFields.prefillName('B', 'RAMSH', 'RAMESH'), {'name': 'RAMESH'});
     expect(AffidavitFields.prefillName('C', 'RAMSH', 'RAMESH'), {'minorName': 'RAMESH'});
     expect(AffidavitFields.prefillName('D', 'Amisha Patel', 'Amisha Singh'),
-        {'name': 'Amisha Singh', 'oldSurname': 'Patel', 'newSurname': 'Singh'});
+        {'name': 'AMISHA SINGH', 'oldSurname': 'PATEL', 'newSurname': 'SINGH'});
     expect(AffidavitFields.prefillDob('I', updatedBefore: false, status: 'bc'),
         {'times': 'never', 'basisDoc': 'Birth Certificate'});
+  });
+
+  test('names, address and numbers are written in CAPITAL letters', () {
+    final a = Affidavit.build('B',
+        oldName: 'RaMesh kumar',
+        newName: 'ramesh kumar',
+        minor: false,
+        values: {'name': 'ramesh kumar', 'relName': 'mohan', 'addr': 'chengalpattu'});
+    expect(a.opening, contains('RAMESH KUMAR, S/o, D/o, W/o MOHAN, resident of CHENGALPATTU'));
+    expect(a.items[1], contains('my correct name is RAMESH KUMAR'));
+    expect(a.items[2], contains('recorded in Aadhaar as RaMesh kumar')); // the old name stays exactly as typed
+  });
+
+  test('the stamp note is empty for the self-declaration (Annexure II)', () {
+    final a = Affidavit.buildDob('II', oldDob: DateTime(2000, 1, 1), newDob: DateTime(2001, 1, 1), updatedBefore: false);
+    expect(a.stampNote, isEmpty);
+    final i = Affidavit.buildDob('I', oldDob: DateTime(2000, 1, 1), newDob: DateTime(2001, 1, 1), updatedBefore: false);
+    expect(i.stampNote, contains('Rs. 10'));
+    expect(i.subtitle.join(' ').toLowerCase().contains('stamp paper'), isFalse);
   });
 }
 

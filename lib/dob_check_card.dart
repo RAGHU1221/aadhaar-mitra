@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'affidavit.dart';
 import 'affidavit_form.dart';
-import 'affidavit_pdf.dart';
+import 'affidavit_output.dart';
 import 'dob_engine.dart';
 import 'query_engine.dart';
 import 'ui.dart';
@@ -72,10 +72,10 @@ class _DobCheckCardState extends State<DobCheckCard> {
         title: title,
         ta: widget.ta,
         prefill: AffidavitFields.prefillDob(letter, updatedBefore: i.updatedBefore, status: i.status),
-        onCreate: (values) async {
+        onCreate: (values, format, topCm) async {
           final spec = Affidavit.buildDob(letter,
               oldDob: i.oldDob, newDob: i.newDob, updatedBefore: i.updatedBefore, values: values);
-          await shareAffidavit(spec);
+          await shareAffidavitFile(spec, format, topCm);
           if (!spec.nonEnglish) return null;
           return widget.ta
               ? 'ஆங்கிலம் அல்லாத எழுத்துகள் வெற்றிடமாக விடப்பட்டன. ஆங்கிலப் பெரிய எழுத்துகளில் உள்ளிடுங்கள்.'

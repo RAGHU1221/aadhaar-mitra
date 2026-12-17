@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'affidavit.dart';
 import 'affidavit_form.dart';
-import 'affidavit_pdf.dart';
+import 'affidavit_output.dart';
+import 'formatters.dart';
 import 'name_engine.dart';
 import 'query_engine.dart';
 import 'ui.dart';
@@ -41,10 +42,10 @@ class _NameCheckCardState extends State<NameCheckCard> {
         title: title,
         ta: widget.ta,
         prefill: AffidavitFields.prefillName(letter, _old.text, _new.text),
-        onCreate: (values) async {
+        onCreate: (values, format, topCm) async {
           final spec = Affidavit.build(letter,
               oldName: _old.text, newName: _new.text, minor: _minor, values: values);
-          await shareAffidavit(spec);
+          await shareAffidavitFile(spec, format, topCm);
           if (!spec.nonEnglish) return null;
           return widget.ta
               ? 'ஆங்கிலம் அல்லாத எழுத்துகள் வெற்றிடமாக விடப்பட்டன. ஆங்கிலப் பெரிய எழுத்துகளில் உள்ளிடுங்கள்.'
@@ -72,10 +73,12 @@ class _NameCheckCardState extends State<NameCheckCard> {
       padding: const EdgeInsets.only(top: 12, bottom: 6),
       child: Text(t, style: const TextStyle(color: kSoft, fontSize: 12, fontWeight: FontWeight.w600)));
 
-  Widget _field(TextEditingController c, String hint) => InsetBox(
+  Widget _field(TextEditingController c, String hint, {bool upper = false}) => InsetBox(
         child: TextField(
           controller: c,
           onChanged: (_) => setState(() {}),
+          textCapitalization: upper ? TextCapitalization.characters : TextCapitalization.none,
+          inputFormatters: [if (upper) const UpperCaseFormatter()],
           style: const TextStyle(color: kInk),
           decoration: InputDecoration(
               border: InputBorder.none, hintText: hint, hintStyle: const TextStyle(color: kSoft)),
@@ -91,10 +94,10 @@ class _NameCheckCardState extends State<NameCheckCard> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(ta ? 'பழைய பெயர் → புதிய பெயர்' : 'Old name → New name',
               style: const TextStyle(color: kInk, fontSize: 16, fontWeight: FontWeight.w700)),
-          _label(ta ? 'ஆதாரில் தற்போதுள்ள பெயர்' : 'Name now in Aadhaar'),
+          _label(ta ? 'ஆதாரில் தற்போதுள்ள பெயர் (ஆதாரில் உள்ளபடியே)' : 'Name now in Aadhaar (exactly as it is shown)'),
           _field(_old, ta ? 'எ.கா. K RAGHU' : 'e.g. K RAGHU'),
-          _label(ta ? 'விரும்பும் புதிய பெயர்' : 'Name you want'),
-          _field(_new, ta ? 'எ.கா. KANNAN RAGHU' : 'e.g. KANNAN RAGHU'),
+          _label(ta ? 'விரும்பும் புதிய பெயர் (பெரிய எழுத்துகளில்)' : 'Name you want (CAPITAL letters)'),
+          _field(_new, ta ? 'எ.கா. KANNAN RAGHU' : 'e.g. KANNAN RAGHU', upper: true),
           _label(ta ? 'ஆதார் வைத்திருப்பவரின் வயது' : 'Age of the Aadhaar holder'),
           Wrap(spacing: 8, runSpacing: 10, children: [
             _pill(ta ? '18 மற்றும் மேல்' : '18 and above', !_minor, () => setState(() => _minor = false)),

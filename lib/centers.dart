@@ -1,80 +1,110 @@
 import 'dart:convert';
 
-/// One Aadhaar center from assets/data/centers.json.
+/// One Aadhaar center from assets/data/centers.json (built from the Bhuvan Aadhaar Centers lists).
 class AadhaarCenter {
-  final Map<String, dynamic> _j;
-  AadhaarCenter(this._j);
+  final String id, district, taluk, vtc, name, address, pincode, kind;
+  final String _hay;
 
-  String _t(String k, String lang) {
-    final m = _j[k];
-    return m is Map ? (m[lang] ?? m['en']).toString() : (m ?? '').toString();
+  AadhaarCenter(this.id, this.district, this.taluk, this.vtc, this.name, this.address, this.pincode)
+      : kind = kindOf(name),
+        _hay = '$name $address $vtc $taluk $pincode'.toLowerCase();
+
+  /// Who runs the center, worked out from its name:
+  /// post | csc | elcot | tactv | icds | uidai (Aadhaar Seva Kendra) | bank | other
+  static String kindOf(String name) {
+    final l = name.toLowerCase();
+    if (l.contains('department of post') || l.contains('post office')) return 'post';
+    if (l.contains('csc')) return 'csc';
+    if (l.contains('elcot')) return 'elcot';
+    if (l.contains('tactv')) return 'tactv';
+    if (l.contains('icds')) return 'icds';
+    if (l.contains('uidai') || l.contains('seva kendra')) return 'uidai';
+    if (l.contains('bank')) return 'bank';
+    return 'other';
   }
 
-  String get id => _j['id'] as String;
-  String name(String lang) => _t('name', lang);
-  String district(String lang) => _t('district', lang);
-  String taluk(String lang) => _t('taluk', lang);
-  String address(String lang) => _t('address', lang);
-  String get districtKey => (_j['district'] as Map)['en'] as String;
-  String? get phone => _j['phone'] as String?;
-  double? get lat => (_j['lat'] as num?)?.toDouble();
-  double? get lng => (_j['lng'] as num?)?.toDouble();
-  bool get sample => _j['sample'] == true;
-  List<String> get services => [for (final s in _j['services'] as List) s as String];
-  List<int> get days => [for (final d in _j['days'] as List) d as int]..sort();
+  static const kinds = ['post', 'bank', 'csc', 'elcot', 'tactv', 'icds', 'uidai', 'other'];
+  static const _kindLabels = {
+    'post': ['Post Office', 'அஞ்சல் அலுவலகம்'],
+    'bank': ['Bank', 'வங்கி'],
+    'csc': ['CSC', 'CSC'],
+    'elcot': ['ELCOT', 'ELCOT'],
+    'tactv': ['TACTV', 'TACTV'],
+    'icds': ['ICDS', 'ICDS'],
+    'uidai': ['Aadhaar Seva Kendra', 'ஆதார் சேவா கேந்திரா'],
+    'other': ['BSNL / other', 'BSNL / பிற'],
+  };
+  static String kindLabel(String kind, bool ta) => (_kindLabels[kind] ?? [kind, kind])[ta ? 1 : 0];
 
-  int _mins(String k) {
-    final p = ((_j['hours'] as Map)[k] as String).split(':');
-    return int.parse(p[0]) * 60 + int.parse(p[1]);
-  }
+  String _join(List<String> parts) => parts.where((p) => p.isNotEmpty).join(', ');
 
-  String get openText => (_j['hours'] as Map)['open'] as String;
-  String get closeText => (_j['hours'] as Map)['close'] as String;
+  /// For the Google Maps search.
+  String get mapQuery => _join([name, address, vtc, taluk, district, 'Tamil Nadu $pincode']);
 
-  /// weekday: 1 = Monday ... 7 = Sunday (same as DateTime.weekday).
-  bool isOpenAt(DateTime t) {
-    if (!days.contains(t.weekday)) return false;
-    final m = t.hour * 60 + t.minute;
-    return m >= _mins('open') && m < _mins('close');
-  }
+  /// For "copy address".
+  String get copyText => _join([name, address, vtc, taluk, district]) + ' - $pincode';
+}
 
-  String daysLabel(String lang) {
-    const en = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    const ta = ['திங்', 'செவ்', 'புத', 'வியா', 'வெள்', 'சனி', 'ஞாயி'];
-    final n = lang == 'ta' ? ta : en;
-    final d = days;
-    if (d.isEmpty) return '';
-    final contiguous = d.last - d.first == d.length - 1;
-    if (contiguous && d.length > 1) return '${n[d.first - 1]}–${n[d.last - 1]}';
-    return d.map((x) => n[x - 1]).join(', ');
-  }
+class DistrictName {
+  final String en, ta;
+  const DistrictName(this.en, this.ta);
+}
+
+class DistrictData {
+  final String nameEn, nameTa;
+  final List<AadhaarCenter> centers;
+  const DistrictData(this.nameEn, this.nameTa, this.centers);
+
+  String label(bool ta) => ta ? nameTa : nameEn;
+
+  List<String> get taluks => (centers.map((c) => c.taluk).toSet().toList()
+        ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase())));
 }
 
 class CenterBook {
-  final List<AadhaarCenter> centers;
-  CenterBook(this.centers);
+  final List<DistrictData> districts;
+  final List<DistrictName> notAdded; // Tamil Nadu districts that have no list yet
+  final String source, asOf;
+  CenterBook(this.districts, this.notAdded, this.source, this.asOf);
 
   factory CenterBook.fromJson(String s) {
     final m = jsonDecode(s) as Map<String, dynamic>;
-    return CenterBook([
-      for (final c in m['centers'] as List) AadhaarCenter(c as Map<String, dynamic>),
-    ]);
+    final ds = <DistrictData>[];
+    for (final d in m['districts'] as List) {
+      final en = d['en'] as String;
+      var i = 0;
+      ds.add(DistrictData(en, d['ta'] as String, [
+        for (final r in d['rows'] as List)
+          AadhaarCenter('$en-${i++}', en, r[0] as String, r[1] as String, r[2] as String,
+              r[3] as String, r[4] as String),
+      ]));
+    }
+    final have = ds.map((d) => d.nameEn).toSet();
+    return CenterBook(
+      ds,
+      [
+        for (final a in m['all'] as List)
+          if (!have.contains(a['en'])) DistrictName(a['en'] as String, a['ta'] as String),
+      ],
+      m['source'] as String,
+      m['asOf'] as String,
+    );
   }
 
-  /// English district name -> label in [lang], in file order.
-  Map<String, String> districts(String lang) {
-    final out = <String, String>{};
-    for (final c in centers) {
-      out.putIfAbsent(c.districtKey, () => c.district(lang));
+  int get total => districts.fold(0, (n, d) => n + d.centers.length);
+
+  /// Every word of [query] must appear in the center's name, address, area, taluk or pincode.
+  List<AadhaarCenter> search({String? district, String? taluk, String? kind, String query = ''}) {
+    final words = query.toLowerCase().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+    final out = <AadhaarCenter>[];
+    for (final d in districts) {
+      if (district != null && d.nameEn != district) continue;
+      for (final c in d.centers) {
+        if (taluk != null && c.taluk != taluk) continue;
+        if (kind != null && c.kind != kind) continue;
+        if (words.every((w) => c._hay.contains(w))) out.add(c);
+      }
     }
     return out;
-  }
-
-  List<AadhaarCenter> filter({String? district, bool openNow = false, DateTime? now}) {
-    final t = now ?? DateTime.now();
-    return [
-      for (final c in centers)
-        if ((district == null || c.districtKey == district) && (!openNow || c.isOpenAt(t))) c,
-    ];
   }
 }
