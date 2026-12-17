@@ -19,8 +19,13 @@ void main() {
     expect(a.first.name, 'Department of Post - Aadhaar Centre');
     expect(a.first.vtc, 'Kumbakonam / Koranattu Karuppur I');
     expect(book.search(district: 'Thanjavur', query: 'head office kumbakonam 612001').length, 1);
-    expect(book.search(query: 'palayankottai').length, 1);
-    expect(book.search(query: 'palayamkottai collector').length, 1);
+    // Palayamkottai ELCOT center is listed as "Palayamkottai / Palayankottai"; other centers
+    // in the area use only one spelling, so narrow by name to pick out the dual-named one.
+    for (final spelling in ['palayankottai', 'palayamkottai']) {
+      final r = book.search(query: '$spelling collector office').where((c) => c.kind == 'elcot').toList();
+      expect(r.length, 1, reason: spelling);
+      expect(r.first.vtc, 'Palayamkottai / Palayankottai');
+    }
   });
 
   test('spelling variants are one district and no center appears twice', () {
