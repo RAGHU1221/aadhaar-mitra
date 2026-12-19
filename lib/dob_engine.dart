@@ -4,7 +4,8 @@ import 'query_engine.dart';
 class DobInput {
   final DateTime oldDob, newDob, today;
   final String residency; // resident | nri | foreign
-  final String status; // declared | bc | other | unsure  (how Aadhaar holds the old date)
+  final String
+  status; // declared | bc | other | unsure  (how Aadhaar holds the old date)
   final bool updatedBefore, operatorError;
   final int? enrolYear;
   const DobInput({
@@ -23,14 +24,20 @@ class DobPlan {
   final String code;
   final int age;
   final bool maybe3, maybe4;
-  const DobPlan(this.code, this.age, {this.maybe3 = false, this.maybe4 = false});
+  const DobPlan(
+    this.code,
+    this.age, {
+    this.maybe3 = false,
+    this.maybe4 = false,
+  });
 }
 
 /// Applies UIDAI's DoB SOP (24 Dec 2025) to pick the route.
 class DobPlanner {
   static int ageOn(DateTime dob, DateTime day) {
     var a = day.year - dob.year;
-    if (day.month < dob.month || (day.month == dob.month && day.day < dob.day)) a--;
+    if (day.month < dob.month || (day.month == dob.month && day.day < dob.day))
+      a--;
     return a;
   }
 
@@ -71,7 +78,9 @@ class DobPlanner {
       code = 'subsequent';
     } else if (i.status == 'declared') {
       code = child
-          ? (i.residency == 'nri' ? 'first_declared_nri_child' : 'first_declared_child')
+          ? (i.residency == 'nri'
+                ? 'first_declared_nri_child'
+                : 'first_declared_child')
           : 'first_declared_adult';
     } else if (i.status == 'bc') {
       code = 'first_bc';
@@ -101,20 +110,29 @@ class DobEngine {
     final note = (letter == 'II' || letter == 'IIA')
         ? _t(_d['noStampNote'], lang)
         : _t((q.kb['names'] as Map<String, dynamic>)['affNote'], lang);
-    return DocItem('aff$letter', _t((_d['affidavits'] as Map<String, dynamic>)[letter], lang), note, letter);
+    return DocItem(
+      'aff$letter',
+      _t((_d['affidavits'] as Map<String, dynamic>)[letter], lang),
+      note,
+      letter,
+    );
   }
 
   Answer answer(DobInput i, {String lang = 'en'}) {
     final plan = DobPlanner.plan(i);
     final code = plan.code;
     final child = plan.age < 18;
-    final cat = (_d['cats'] as Map<String, dynamic>)[code] as Map<String, dynamic>;
+    final cat =
+        (_d['cats'] as Map<String, dynamic>)[code] as Map<String, dynamic>;
     final labels = _d['labels'] as Map<String, dynamic>;
     final items = _d['items'] as Map<String, dynamic>;
     final r = _d['rules'] as Map<String, dynamic>;
     String lab(String k) => _t(labels[k], lang);
-    DocItem item(String k) =>
-        DocItem(k, _t((items[k] as Map<String, dynamic>)['name'], lang), _t((items[k] as Map<String, dynamic>)['note'], lang));
+    DocItem item(String k) => DocItem(
+      k,
+      _t((items[k] as Map<String, dynamic>)['name'], lang),
+      _t((items[k] as Map<String, dynamic>)['note'], lang),
+    );
     DocItem bc() => q.docItem('birth_cert', lang);
     DocItem aff(String base) => _aff(child ? '${base}A' : base, lang);
     List<DocItem> declared() => child
@@ -139,7 +157,10 @@ class DobEngine {
     } else if (code == 'first_unsure') {
       groups.add(DocGroup(lab('routeDeclared'), declared()));
       groups.add(DocGroup(lab('routeBC'), [item('correctedBC'), aff('I')]));
-      if (!child) groups.add(DocGroup(lab('routeOther'), [item('sameDoc'), bc(), aff('I')]));
+      if (!child)
+        groups.add(
+          DocGroup(lab('routeOther'), [item('sameDoc'), bc(), aff('I')]),
+        );
     } else if (code == 'subsequent') {
       final docs = i.status == 'bc'
           ? [item('correctedBC')]
@@ -163,9 +184,11 @@ class DobEngine {
     if (real && !foreign) rules.add(_t(r['limit'], lang));
     if (plan.maybe3) rules.add(_t(r['maybe3'], lang));
     if (plan.maybe4) rules.add(_t(r['maybe4'], lang));
-    if (real && !foreign && !fraud && i.enrolYear == null) rules.add(_t(r['noYear'], lang));
+    if (real && !foreign && !fraud && i.enrolYear == null)
+      rules.add(_t(r['noYear'], lang));
     if (fraud) rules.add(_t(r['reactivate'], lang));
-    if (code.startsWith('first_declared') && i.status == 'declared') rules.add(_t(r['declaredBC'], lang));
+    if (code.startsWith('first_declared') && i.status == 'declared')
+      rules.add(_t(r['declaredBC'], lang));
     if (real && i.residency == 'nri') rules.add(_t(r['nri'], lang));
     if (real && !child && !foreign && !fraud) rules.add(_t(r['woman'], lang));
     if (real) {
@@ -175,6 +198,11 @@ class DobEngine {
 
     var lead = _t(cat['lead'], lang);
     if (real) lead = '${fmt(i.oldDob)}  \u2192  ${fmt(i.newDob)}\n$lead';
-    return Answer(title: _t(cat['title'], lang), lead: lead, groups: groups, rules: rules);
+    return Answer(
+      title: _t(cat['title'], lang),
+      lead: lead,
+      groups: groups,
+      rules: rules,
+    );
   }
 }

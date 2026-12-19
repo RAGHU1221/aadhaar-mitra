@@ -1,10 +1,13 @@
 import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:aadhaar_mitra/centers.dart';
 import 'package:aadhaar_mitra/place_query.dart';
 
 void main() {
-  final book = CenterBook.fromJson(File('assets/data/centers.json').readAsStringSync());
+  final book = CenterBook.fromJson(
+    File('assets/data/centers.json').readAsStringSync(),
+  );
   final places = PlaceQuery(book);
 
   test('pincode, village, district and combinations', () {
@@ -20,7 +23,12 @@ void main() {
   });
 
   test('document questions are left to the documents list', () {
-    for (final q in ['documents for name change', 'address proof', 'date of birth', 'aadhaar']) {
+    for (final q in [
+      'documents for name change',
+      'address proof',
+      'date of birth',
+      'aadhaar',
+    ]) {
       expect(places.find(q), isNull, reason: q);
     }
   });

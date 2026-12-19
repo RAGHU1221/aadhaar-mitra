@@ -1,10 +1,14 @@
 import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:aadhaar_mitra/query_engine.dart';
 
 void main() {
-  final e = QueryEngine.fromJson(File('assets/data/aadhaar_docs.json').readAsStringSync());
-  Iterable<String> ids(Answer a) => a.groups.expand((g) => g.items).map((i) => i.id);
+  final e = QueryEngine.fromJson(
+    File('assets/data/aadhaar_docs.json').readAsStringSync(),
+  );
+  Iterable<String> ids(Answer a) =>
+      a.groups.expand((g) => g.items).map((i) => i.id);
 
   test('name change lists photo-ID documents only', () {
     final a = e.ask('name change ku enna documents venum');
@@ -33,7 +37,10 @@ void main() {
   });
 
   test('child DOB update shows birth certificate rule first', () {
-    expect(e.ask('dob change age 8').rules.first, contains('Birth Certificate'));
+    expect(
+      e.ask('dob change age 8').rules.first,
+      contains('Birth Certificate'),
+    );
   });
 
   test('new aadhaar without age asks for age group', () {
@@ -41,6 +48,9 @@ void main() {
   });
 
   test('Aadhaar number is stripped', () {
-    expect(e.ask('1234 5678 9012 name change').rules.first, contains('removed'));
+    expect(
+      e.ask('1234 5678 9012 name change').rules.first,
+      contains('removed'),
+    );
   });
 }

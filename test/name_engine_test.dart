@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:aadhaar_mitra/name_engine.dart';
 import 'package:aadhaar_mitra/query_engine.dart';
@@ -43,7 +44,9 @@ void main() {
 
   test('SOP examples: capitals, dots, urf, prefixes, baby of', () {
     expect(NameClassifier.classify('RaMesh', 'Ramesh').subs, ['l']);
-    expect(NameClassifier.classify('R.V.N Srinivas', 'RVN Srinivas').subs, ['m']);
+    expect(NameClassifier.classify('R.V.N Srinivas', 'RVN Srinivas').subs, [
+      'm',
+    ]);
     expect(NameClassifier.classify('R.P. Singh', 'R P Singh').subs, ['m']);
     expectCode('Jagdish Singh urf Jagga', 'Jagdish Singh', 'alias');
     expectCode('Dr Ramesh Kumar', 'Ramesh Kumar', 'prefix');
@@ -59,9 +62,12 @@ void main() {
     expectCode('K Raghu', 'S Raghu', 'unsure');
   });
 
-  final e = QueryEngine.fromJson(File('assets/data/aadhaar_docs.json').readAsStringSync());
+  final e = QueryEngine.fromJson(
+    File('assets/data/aadhaar_docs.json').readAsStringSync(),
+  );
   final ne = NameEngine(e);
-  Iterable<String> ids(Answer a) => a.groups.expand((g) => g.items).map((i) => i.id);
+  Iterable<String> ids(Answer a) =>
+      a.groups.expand((g) => g.items).map((i) => i.id);
 
   test('major change needs only the Gazette Notification', () {
     final a = ne.answer('Ram Gupta', 'Shyam Gupta', minor: false);
@@ -69,7 +75,12 @@ void main() {
   });
 
   test('marriage reason gives Annexure D plus PoI', () {
-    final a = ne.answer('Amisha Patel', 'Amisha Singh', minor: false, reason: 'h');
+    final a = ne.answer(
+      'Amisha Patel',
+      'Amisha Singh',
+      minor: false,
+      reason: 'h',
+    );
     expect(ids(a), containsAll(['affD', 'passport']));
   });
 
@@ -107,7 +118,10 @@ void main() {
   test('special-case documents are kept in their own group', () {
     final a = e.forService('name');
     expect(a.groups.first.items.map((i) => i.id), isNot(contains('pid')));
-    expect(a.groups.last.items.map((i) => i.id), containsAll(['pid', 'cert_dcpo']));
+    expect(
+      a.groups.last.items.map((i) => i.id),
+      containsAll(['pid', 'cert_dcpo']),
+    );
   });
 
   test('every name answer carries the twice-in-a-lifetime limit', () {

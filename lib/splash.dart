@@ -1,5 +1,7 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+
 import 'ui.dart';
 
 /// Loading screen: an original brass medallion (not the Aadhaar logo) whose rays unfold,
@@ -11,11 +13,16 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
-  late final AnimationController _intro =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 2200));
-  late final AnimationController _idle =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 2400))..repeat();
+class _SplashScreenState extends State<SplashScreen>
+    with TickerProviderStateMixin {
+  late final AnimationController _intro = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2200),
+  );
+  late final AnimationController _idle = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2400),
+  )..repeat();
 
   @override
   void initState() {
@@ -62,69 +69,101 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
               final shine = t < 0.7
                   ? 0.0
                   : (t < 1.0
-                      ? (t - 0.7) / 0.3
-                      : (_idle.value < 0.45 ? _idle.value / 0.45 : 0.0));
+                        ? (t - 0.7) / 0.3
+                        : (_idle.value < 0.45 ? _idle.value / 0.45 : 0.0));
               final title = seg(0.6, 1.0);
-              return Column(children: [
-                const Spacer(flex: 3),
-                SizedBox(
-                  width: 230,
-                  height: 230,
-                  child: CustomPaint(
-                    painter: _MarkPainter(
-                      pop: seg(0.0, 0.35, Curves.easeOutBack),
-                      arcs: [for (var i = 0; i < 5; i++) seg(0.25 + 0.09 * i, 0.5 + 0.09 * i)],
-                      rays: seg(0.3, 0.8),
-                      spin: _idle.value,
-                      shine: shine,
+              return Column(
+                children: [
+                  const Spacer(flex: 3),
+                  SizedBox(
+                    width: 230,
+                    height: 230,
+                    child: CustomPaint(
+                      painter: _MarkPainter(
+                        pop: seg(0.0, 0.35, Curves.easeOutBack),
+                        arcs: [
+                          for (var i = 0; i < 5; i++)
+                            seg(0.25 + 0.09 * i, 0.5 + 0.09 * i),
+                        ],
+                        rays: seg(0.3, 0.8),
+                        spin: _idle.value,
+                        shine: shine,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 28),
-                Opacity(
-                  opacity: title,
-                  child: Transform.translate(
-                    offset: Offset(0, (1 - title) * 12),
-                    child: const Column(children: [
-                      Text('Aadhaar Mitra',
-                          style: TextStyle(
+                  const SizedBox(height: 28),
+                  Opacity(
+                    opacity: title,
+                    child: Transform.translate(
+                      offset: Offset(0, (1 - title) * 12),
+                      child: const Column(
+                        children: [
+                          Text(
+                            'Aadhaar Mitra',
+                            style: TextStyle(
                               color: Color(0xFFF6E7C8),
                               fontSize: 30,
                               fontWeight: FontWeight.w700,
-                              letterSpacing: 1)),
-                      SizedBox(height: 4),
-                      Text('ஆதார் மித்ரா',
-                          style: TextStyle(color: Color(0xFFE6D2A8), fontSize: 18)),
-                    ]),
-                  ),
-                ),
-                const Spacer(flex: 2),
-                Row(mainAxisSize: MainAxisSize.min, children: [
-                  for (var i = 0; i < 3; i++)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Opacity(
-                        opacity: 0.25 +
-                            0.75 * (0.5 + 0.5 * math.sin((_idle.value * 2 - i * 0.3) * math.pi)),
-                        child: Container(
-                            width: 8,
-                            height: 8,
-                            decoration: const BoxDecoration(
-                                color: Color(0xFFD2AD74), shape: BoxShape.circle)),
+                              letterSpacing: 1,
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Text(
+                            'ஆதார் மித்ரா',
+                            style: TextStyle(
+                              color: Color(0xFFE6D2A8),
+                              fontSize: 18,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                ]),
-                const SizedBox(height: 20),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 24),
-                  child: Text(
-                    'Unofficial guide app. Not affiliated with UIDAI.\nஅதிகாரப்பூர்வமற்ற வழிகாட்டி செயலி. UIDAI உடன் தொடர்பு இல்லை.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Color(0xB3F6E7C8), fontSize: 11, height: 1.4),
                   ),
-                ),
-                const SizedBox(height: 16),
-              ]);
+                  const Spacer(flex: 2),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var i = 0; i < 3; i++)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: Opacity(
+                            opacity:
+                                0.25 +
+                                0.75 *
+                                    (0.5 +
+                                        0.5 *
+                                            math.sin(
+                                              (_idle.value * 2 - i * 0.3) *
+                                                  math.pi,
+                                            )),
+                            child: Container(
+                              width: 8,
+                              height: 8,
+                              decoration: const BoxDecoration(
+                                color: Color(0xFFD2AD74),
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24),
+                    child: Text(
+                      'Unofficial guide app. Not affiliated with UIDAI.\nஅதிகாரப்பூர்வமற்ற வழிகாட்டி செயலி. UIDAI உடன் தொடர்பு இல்லை.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Color(0xB3F6E7C8),
+                        fontSize: 11,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+              );
             },
           ),
         ),
@@ -136,12 +175,13 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
 class _MarkPainter extends CustomPainter {
   final double pop, rays, spin, shine;
   final List<double> arcs;
-  const _MarkPainter(
-      {required this.pop,
-      required this.arcs,
-      required this.rays,
-      required this.spin,
-      required this.shine});
+  const _MarkPainter({
+    required this.pop,
+    required this.arcs,
+    required this.rays,
+    required this.spin,
+    required this.shine,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -156,7 +196,8 @@ class _MarkPainter extends CustomPainter {
     final ray = Paint()
       ..strokeCap = StrokeCap.round
       ..strokeWidth = r * 0.05
-      ..color = const Color(0xFFD2AD74).withAlpha((rays.clamp(0.0, 1.0) * 255).round());
+      ..color = const Color(0xFFD2AD74)
+          .withAlpha((rays.clamp(0.0, 1.0) * 255).round());
     for (var i = 0; i < 16; i++) {
       final a = (i + spin) * 2 * math.pi / 16;
       final len = (i.isEven ? 0.20 : 0.12) * rays;
@@ -194,12 +235,13 @@ class _MarkPainter extends CustomPainter {
         ).createShader(dish),
     );
     canvas.drawCircle(
-        c,
-        r * 0.62,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = r * 0.035
-          ..color = const Color(0x66000000));
+      c,
+      r * 0.62,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = r * 0.035
+        ..color = const Color(0x66000000),
+    );
 
     // fingerprint-style arcs that draw themselves
     for (var i = 0; i < arcs.length; i++) {
@@ -210,28 +252,34 @@ class _MarkPainter extends CustomPainter {
       final start = math.pi * (0.85 + 0.12 * i);
       final sweep = math.pi * 1.55 * p;
       canvas.drawArc(
-          rect.shift(Offset(0, r * 0.014)),
-          start,
-          sweep,
-          false,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeCap = StrokeCap.round
-            ..strokeWidth = r * 0.05
-            ..color = const Color(0x73000000));
+        rect.shift(Offset(0, r * 0.014)),
+        start,
+        sweep,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = r * 0.05
+          ..color = const Color(0x73000000),
+      );
       canvas.drawArc(
-          rect,
-          start,
-          sweep,
-          false,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeCap = StrokeCap.round
-            ..strokeWidth = r * 0.05
-            ..color = const Color(0xFFF3DFA2));
+        rect,
+        start,
+        sweep,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = r * 0.05
+          ..color = const Color(0xFFF3DFA2),
+      );
     }
     if (arcs.isNotEmpty && arcs.first > 0) {
-      canvas.drawCircle(c, r * 0.045 * arcs.first, Paint()..color = const Color(0xFFF3DFA2));
+      canvas.drawCircle(
+        c,
+        r * 0.045 * arcs.first,
+        Paint()..color = const Color(0xFFF3DFA2),
+      );
     }
 
     // moving shine across the medallion
@@ -255,5 +303,9 @@ class _MarkPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _MarkPainter old) =>
-      old.pop != pop || old.rays != rays || old.spin != spin || old.shine != shine || old.arcs != arcs;
+      old.pop != pop ||
+      old.rays != rays ||
+      old.spin != spin ||
+      old.shine != shine ||
+      old.arcs != arcs;
 }

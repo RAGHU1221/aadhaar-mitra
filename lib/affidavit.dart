@@ -2,7 +2,16 @@
 /// filled in from the details the person types. Pure Dart (no PDF code) so it can be unit tested.
 /// Nothing here is stored or sent anywhere: the values live only in memory until the PDF is made.
 class AffidavitSpec {
-  final String letter, annexure, title, opening, verification, footer, filename, signLabel, dateText, stampNote;
+  final String letter,
+      annexure,
+      title,
+      opening,
+      verification,
+      footer,
+      filename,
+      signLabel,
+      dateText,
+      stampNote;
   final List<String> subtitle, items, romanItems, tail;
   final bool nonEnglish, showDate;
   const AffidavitSpec({
@@ -31,8 +40,15 @@ class FieldDef {
   final String kind; // text | multi | aadhaar | choice | date
   final List<List<String>> options; // [value, English, Tamil]
   final String? hintEn, hintTa;
-  const FieldDef(this.key, this.en, this.ta,
-      {this.kind = 'text', this.options = const [], this.hintEn, this.hintTa});
+  const FieldDef(
+    this.key,
+    this.en,
+    this.ta, {
+    this.kind = 'text',
+    this.options = const [],
+    this.hintEn,
+    this.hintTa,
+  });
 
   /// upper = CAPITAL letters, title = First Letter Of Each Word, none = as typed
   String get caps => AffidavitFields.capsFor(key);
@@ -56,7 +72,11 @@ class AffidavitFields {
   ];
   static const _lost = [
     ['lost', 'I no longer have the document', 'அந்த ஆவணம் என்னிடம் இல்லை'],
-    ['invalid', 'The document is no longer a valid proof', 'அந்த ஆவணம் இனி செல்லுபடியாகாது'],
+    [
+      'invalid',
+      'The document is no longer a valid proof',
+      'அந்த ஆவணம் இனி செல்லுபடியாகாது',
+    ],
   ];
   static const _event = [
     ['marriage', 'Marriage', 'திருமணம்'],
@@ -64,80 +84,258 @@ class AffidavitFields {
   ];
 
   static const _upperKeys = {
-    'name', 'relName', 'dOf', 'wOf', 'minorName', 'oldSurname', 'newSurname', 'addr', 'docNo', 'eid',
+    'name',
+    'relName',
+    'dOf',
+    'wOf',
+    'minorName',
+    'oldSurname',
+    'newSurname',
+    'addr',
+    'docNo',
+    'eid',
   };
-  static const _titleKeys = {'place', 'docName', 'basisDoc', 'proofDoc', 'reactDoc'};
+  static const _titleKeys = {
+    'place',
+    'docName',
+    'basisDoc',
+    'proofDoc',
+    'reactDoc',
+  };
 
-  static String capsFor(String key) =>
-      _upperKeys.contains(key) ? 'upper' : (_titleKeys.contains(key) ? 'title' : 'none');
+  static String capsFor(String key) => _upperKeys.contains(key)
+      ? 'upper'
+      : (_titleKeys.contains(key) ? 'title' : 'none');
 
-  static bool isMinorForm(String l) => const {'C', 'F', 'IA', 'IIA', 'IIIA'}.contains(l);
-  static bool isNameForm(String l) => const {'B', 'C', 'D', 'E', 'F'}.contains(l);
+  static bool isMinorForm(String l) =>
+      const {'C', 'F', 'IA', 'IIA', 'IIIA'}.contains(l);
+  static bool isNameForm(String l) =>
+      const {'B', 'C', 'D', 'E', 'F'}.contains(l);
 
   static List<FieldDef> forLetter(String l) {
     final minor = isMinorForm(l);
     final out = <FieldDef>[
-      FieldDef('name', minor ? 'Your name (parent / guardian)' : 'Your full name',
-          minor ? 'உங்கள் பெயர் (பெற்றோர் / பாதுகாவலர்)' : 'உங்கள் முழுப் பெயர்'),
+      FieldDef(
+        'name',
+        minor ? 'Your name (parent / guardian)' : 'Your full name',
+        minor ? 'உங்கள் பெயர் (பெற்றோர் / பாதுகாவலர்)' : 'உங்கள் முழுப் பெயர்',
+      ),
     ];
     if (l == 'D') {
-      out.add(const FieldDef('dOf', "Daughter of (father's name)", 'மகள் (தந்தை பெயர்)'));
-      out.add(const FieldDef('wOf', "Wife of (husband's name, if applicable)", 'மனைவி (கணவர் பெயர், பொருந்தினால்)'));
+      out.add(
+        const FieldDef(
+          'dOf',
+          "Daughter of (father's name)",
+          'மகள் (தந்தை பெயர்)',
+        ),
+      );
+      out.add(
+        const FieldDef(
+          'wOf',
+          "Wife of (husband's name, if applicable)",
+          'மனைவி (கணவர் பெயர், பொருந்தினால்)',
+        ),
+      );
     } else {
-      out.add(const FieldDef('rel', 'Relation', 'உறவு', kind: 'choice', options: _rel));
-      out.add(const FieldDef('relName', "Father's / husband's name", 'தந்தை / கணவர் பெயர்'));
+      out.add(
+        const FieldDef(
+          'rel',
+          'Relation',
+          'உறவு',
+          kind: 'choice',
+          options: _rel,
+        ),
+      );
+      out.add(
+        const FieldDef(
+          'relName',
+          "Father's / husband's name",
+          'தந்தை / கணவர் பெயர்',
+        ),
+      );
     }
-    out.add(const FieldDef('addr', 'Address (where you live)', 'முகவரி (வசிக்கும் இடம்)', kind: 'multi'));
+    out.add(
+      const FieldDef(
+        'addr',
+        'Address (where you live)',
+        'முகவரி (வசிக்கும் இடம்)',
+        kind: 'multi',
+      ),
+    );
     if (l == 'C' || l == 'F') {
-      out.add(const FieldDef('role', 'You are the minor\'s', 'நீங்கள் சிறுவரின்', kind: 'choice', options: _role));
+      out.add(
+        const FieldDef(
+          'role',
+          'You are the minor\'s',
+          'நீங்கள் சிறுவரின்',
+          kind: 'choice',
+          options: _role,
+        ),
+      );
     } else {
-      out.add(FieldDef('aadhaar', minor ? 'Your Aadhaar number (parent / guardian)' : 'Aadhaar number',
+      out.add(
+        FieldDef(
+          'aadhaar',
+          minor ? 'Your Aadhaar number (parent / guardian)' : 'Aadhaar number',
           minor ? 'உங்கள் ஆதார் எண் (பெற்றோர் / பாதுகாவலர்)' : 'ஆதார் எண்',
-          kind: 'aadhaar'));
+          kind: 'aadhaar',
+        ),
+      );
     }
     if (minor) {
       out.add(const FieldDef('minorName', "Minor's name", 'சிறுவரின் பெயர்'));
-      out.add(const FieldDef('minorAadhaar', "Minor's Aadhaar number", 'சிறுவரின் ஆதார் எண்', kind: 'aadhaar'));
+      out.add(
+        const FieldDef(
+          'minorAadhaar',
+          "Minor's Aadhaar number",
+          'சிறுவரின் ஆதார் எண்',
+          kind: 'aadhaar',
+        ),
+      );
     }
     if (l == 'D') {
-      out.add(const FieldDef('eventType', 'Reason', 'காரணம்', kind: 'choice', options: _event));
-      out.add(const FieldDef('eventDate', 'Date of marriage / date divorce took effect', 'திருமண தேதி / விவாகரத்து அமலான தேதி', kind: 'date'));
-      out.add(const FieldDef('oldSurname', 'Earlier surname', 'முந்தைய குடும்பப் பெயர்'));
-      out.add(const FieldDef('newSurname', 'Present surname', 'தற்போதைய குடும்பப் பெயர்'));
+      out.add(
+        const FieldDef(
+          'eventType',
+          'Reason',
+          'காரணம்',
+          kind: 'choice',
+          options: _event,
+        ),
+      );
+      out.add(
+        const FieldDef(
+          'eventDate',
+          'Date of marriage / date divorce took effect',
+          'திருமண தேதி / விவாகரத்து அமலான தேதி',
+          kind: 'date',
+        ),
+      );
+      out.add(
+        const FieldDef(
+          'oldSurname',
+          'Earlier surname',
+          'முந்தைய குடும்பப் பெயர்',
+        ),
+      );
+      out.add(
+        const FieldDef(
+          'newSurname',
+          'Present surname',
+          'தற்போதைய குடும்பப் பெயர்',
+        ),
+      );
     }
     if (l == 'I' || l == 'IA') {
-      out.add(const FieldDef('basisDoc', 'Document your recorded date of birth is based on', 'தற்போதைய பிறந்த தேதி எந்த ஆவணத்தை அடிப்படையாகக் கொண்டது',
-          hintEn: 'e.g. Birth Certificate', hintTa: 'எ.கா. பிறப்புச் சான்றிதழ்'));
-      out.add(const FieldDef('times', 'Times the date of birth was updated before', 'முன்பு பிறந்த தேதி புதுப்பித்த முறை', kind: 'choice', options: _times));
+      out.add(
+        const FieldDef(
+          'basisDoc',
+          'Document your recorded date of birth is based on',
+          'தற்போதைய பிறந்த தேதி எந்த ஆவணத்தை அடிப்படையாகக் கொண்டது',
+          hintEn: 'e.g. Birth Certificate',
+          hintTa: 'எ.கா. பிறப்புச் சான்றிதழ்',
+        ),
+      );
+      out.add(
+        const FieldDef(
+          'times',
+          'Times the date of birth was updated before',
+          'முன்பு பிறந்த தேதி புதுப்பித்த முறை',
+          kind: 'choice',
+          options: _times,
+        ),
+      );
       if (l == 'I') {
-        out.add(const FieldDef('proofDoc', 'Document you are submitting now', 'இப்போது கொடுக்கும் ஆவணம்',
-            hintEn: 'e.g. Corrected Birth Certificate, BRN ...', hintTa: 'எ.கா. திருத்திய பிறப்புச் சான்றிதழ், BRN ...'));
+        out.add(
+          const FieldDef(
+            'proofDoc',
+            'Document you are submitting now',
+            'இப்போது கொடுக்கும் ஆவணம்',
+            hintEn: 'e.g. Corrected Birth Certificate, BRN ...',
+            hintTa: 'எ.கா. திருத்திய பிறப்புச் சான்றிதழ், BRN ...',
+          ),
+        );
       }
     }
     if (l == 'II' || l == 'IIA' || l == 'III' || l == 'IIIA') {
       final bad = l.startsWith('III');
-      out.add(FieldDef('docName', bad ? 'Invalid document submitted earlier' : 'Valid document submitted earlier',
-          bad ? 'முன்பு கொடுத்த செல்லாத ஆவணம்' : 'முன்பு கொடுத்த செல்லுபடியான ஆவணம்'));
+      out.add(
+        FieldDef(
+          'docName',
+          bad
+              ? 'Invalid document submitted earlier'
+              : 'Valid document submitted earlier',
+          bad
+              ? 'முன்பு கொடுத்த செல்லாத ஆவணம்'
+              : 'முன்பு கொடுத்த செல்லுபடியான ஆவணம்',
+        ),
+      );
       out.add(const FieldDef('docNo', 'Document number', 'ஆவண எண்'));
-      out.add(const FieldDef('docDate', 'Document date', 'ஆவணத் தேதி', kind: 'date'));
-      out.add(const FieldDef('eid', 'Enrolment / update EID number', 'சேர்க்கை / புதுப்பிப்பு EID எண்'));
+      out.add(
+        const FieldDef('docDate', 'Document date', 'ஆவணத் தேதி', kind: 'date'),
+      );
+      out.add(
+        const FieldDef(
+          'eid',
+          'Enrolment / update EID number',
+          'சேர்க்கை / புதுப்பிப்பு EID எண்',
+        ),
+      );
       if (bad) {
-        out.add(const FieldDef('reactDoc', 'Genuine document you will submit now', 'இப்போது கொடுக்கும் உண்மையான ஆவணம்'));
+        out.add(
+          const FieldDef(
+            'reactDoc',
+            'Genuine document you will submit now',
+            'இப்போது கொடுக்கும் உண்மையான ஆவணம்',
+          ),
+        );
       } else {
-        out.add(const FieldDef('lost', 'Situation', 'நிலை', kind: 'choice', options: _lost));
+        out.add(
+          const FieldDef(
+            'lost',
+            'Situation',
+            'நிலை',
+            kind: 'choice',
+            options: _lost,
+          ),
+        );
       }
     }
     if (isNameForm(l)) {
-      out.add(const FieldDef('place', 'Place (for the verification)', 'இடம் (சரிபார்ப்பு பகுதிக்கு)'));
-      out.add(const FieldDef('date', 'Date of signing', 'கையொப்பமிடும் தேதி', kind: 'date'));
+      out.add(
+        const FieldDef(
+          'place',
+          'Place (for the verification)',
+          'இடம் (சரிபார்ப்பு பகுதிக்கு)',
+        ),
+      );
+      out.add(
+        const FieldDef(
+          'date',
+          'Date of signing',
+          'கையொப்பமிடும் தேதி',
+          kind: 'date',
+        ),
+      );
     } else {
-      out.add(const FieldDef('date', 'Date of signing', 'கையொப்பமிடும் தேதி', kind: 'date'));
+      out.add(
+        const FieldDef(
+          'date',
+          'Date of signing',
+          'கையொப்பமிடும் தேதி',
+          kind: 'date',
+        ),
+      );
     }
     return out;
   }
 
   /// Values the app already knows from the old/new name check.
-  static Map<String, String> prefillName(String l, String oldName, String newName) {
+  static Map<String, String> prefillName(
+    String l,
+    String oldName,
+    String newName,
+  ) {
     final n = newName.trim().replaceAll(RegExp(r'\s+'), ' ').toUpperCase();
     final o = oldName.trim().replaceAll(RegExp(r'\s+'), ' ');
     String last(String s) => s.isEmpty ? '' : s.split(' ').last.toUpperCase();
@@ -149,26 +347,51 @@ class AffidavitFields {
   }
 
   /// Values the app already knows from the date-of-birth check.
-  static Map<String, String> prefillDob(String l, {required bool updatedBefore, required String status}) => {
-        if (l == 'I' || l == 'IA') 'times': updatedBefore ? 'once' : 'never',
-        if ((l == 'I' || l == 'IA') && status == 'bc') 'basisDoc': 'Birth Certificate',
-      };
+  static Map<String, String> prefillDob(
+    String l, {
+    required bool updatedBefore,
+    required String status,
+  }) => {
+    if (l == 'I' || l == 'IA') 'times': updatedBefore ? 'once' : 'never',
+    if ((l == 'I' || l == 'IA') && status == 'bc')
+      'basisDoc': 'Birth Certificate',
+  };
 }
 
 class Affidavit {
   static const _line = '____________________';
-  static const _stamp = '(To be printed on Non-Judicial Stamp Paper of minimum value of Rs. 10)';
+  static const _stamp =
+      '(To be printed on Non-Judicial Stamp Paper of minimum value of Rs. 10)';
   static const _undertake =
       'That I undertake if any declaration made herein or any document submitted by me is found to be '
       'false, fabricated, forged, fraudulent or otherwise not genuine, I shall be solely responsible for '
       'all legal consequences including deactivation of my Aadhaar number and prosecution under the applicable laws.';
   static const _months = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December',
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
   ];
 
   static const _capKeys = {
-    'name', 'relName', 'dOf', 'wOf', 'minorName', 'oldSurname', 'newSurname', 'addr', 'docNo', 'eid',
+    'name',
+    'relName',
+    'dOf',
+    'wOf',
+    'minorName',
+    'oldSurname',
+    'newSurname',
+    'addr',
+    'docNo',
+    'eid',
   };
 
   static String _clean(String s) => s.trim().replaceAll(RegExp(r'\s+'), ' ');
@@ -182,15 +405,19 @@ class Affidavit {
 
   static String _aadhaar(String? s) {
     final d = (s ?? '').replaceAll(RegExp(r'\D'), '');
-    return d.length == 12 ? '${d.substring(0, 4)} ${d.substring(4, 8)} ${d.substring(8)}' : _line;
+    return d.length == 12
+        ? '${d.substring(0, 4)} ${d.substring(4, 8)} ${d.substring(8)}'
+        : _line;
   }
 
   /// Name-update forms (Annexures B, C, D, E, F). [values] are the typed details (see [AffidavitFields]).
-  static AffidavitSpec build(String letter,
-      {required String oldName,
-      required String newName,
-      required bool minor,
-      Map<String, String> values = const {}}) {
+  static AffidavitSpec build(
+    String letter, {
+    required String oldName,
+    required String newName,
+    required bool minor,
+    Map<String, String> values = const {},
+  }) {
     var nonEnglish = false;
     String v(String s) {
       final c = _clean(s);
@@ -202,14 +429,24 @@ class Affidavit {
       return c;
     }
 
-    String g(String k) => v(_capKeys.contains(k) ? (values[k] ?? '').toUpperCase() : (values[k] ?? ''));
+    String g(String k) => v(
+      _capKeys.contains(k)
+          ? (values[k] ?? '').toUpperCase()
+          : (values[k] ?? ''),
+    );
     final oldN = _clean(oldName), newN = _clean(newName).toUpperCase();
-    final minorN =
-        _clean(values['minorName'] ?? '').isNotEmpty ? _clean(values['minorName']!).toUpperCase() : newN;
-    final deponent = _clean(values['name'] ?? '').isNotEmpty ? _clean(values['name']!).toUpperCase() : '';
+    final minorN = _clean(values['minorName'] ?? '').isNotEmpty
+        ? _clean(values['minorName']!).toUpperCase()
+        : newN;
+    final deponent = _clean(values['name'] ?? '').isNotEmpty
+        ? _clean(values['name']!).toUpperCase()
+        : '';
 
     // Aadhaar name written as "A urf B" / "A alias B"
-    final m = RegExp(r'\s+(?:urf|alias)\s+', caseSensitive: false).firstMatch(oldN);
+    final m = RegExp(
+      r'\s+(?:urf|alias)\s+',
+      caseSensitive: false,
+    ).firstMatch(oldN);
     final p1 = m == null ? oldN : oldN.substring(0, m.start);
     final p2 = m == null ? '' : oldN.substring(m.end);
     String dropped = '';
@@ -221,11 +458,15 @@ class Affidavit {
       }
     }
 
-    final rel = const ['S/o', 'D/o', 'W/o'].contains(values['rel']) ? values['rel']! : 'S/o, D/o, W/o';
-    final role = const ['father', 'mother', 'legal guardian'].contains(values['role'])
+    final rel = const ['S/o', 'D/o', 'W/o'].contains(values['rel'])
+        ? values['rel']!
+        : 'S/o, D/o, W/o';
+    final role =
+        const ['father', 'mother', 'legal guardian'].contains(values['role'])
         ? values['role']!
         : 'father/mother/legal guardian';
-    final personOpen = 'I, Shri/Smt./Ms. ${v(deponent)}, $rel ${g('relName')}, resident of ${g('addr')}';
+    final personOpen =
+        'I, Shri/Smt./Ms. ${v(deponent)}, $rel ${g('relName')}, resident of ${g('addr')}';
     final guardianOpen = '$personOpen, being the $role of minor ${v(minorN)}';
     const close = ', do hereby solemnly affirm and declare as under:';
 
@@ -265,15 +506,21 @@ class Affidavit {
         {
           final ev = values['eventType'] == 'marriage'
               ? 'marriage'
-              : (values['eventType'] == 'divorce' ? 'divorce' : 'marriage/divorce');
-          final evDate = _iso(values['eventDate']).isEmpty ? _line : _iso(values['eventDate']);
+              : (values['eventType'] == 'divorce'
+                    ? 'divorce'
+                    : 'marriage/divorce');
+          final evDate = _iso(values['eventDate']).isEmpty
+              ? _line
+              : _iso(values['eventDate']);
           final consequent = values['eventType'] == 'marriage'
               ? 'my marriage solemnized on $evDate'
               : (values['eventType'] == 'divorce'
-                  ? 'my divorce becoming effective on $evDate'
-                  : 'my marriage solemnized on /divorce becoming effective on $evDate');
+                    ? 'my divorce becoming effective on $evDate'
+                    : 'my marriage solemnized on /divorce becoming effective on $evDate');
           annexure = 'Annexure D';
-          subtitle = ['(Applicable for change of surname in Aadhaar post Marriage/Divorce)'];
+          subtitle = [
+            '(Applicable for change of surname in Aadhaar post Marriage/Divorce)',
+          ];
           opening =
               'I, Smt./Ms. ${v(deponent)}, D/o ${g('dOf')}, W/o ${g('wOf')} (wherever applicable), resident of ${g('addr')}$close';
           items = [
@@ -314,7 +561,9 @@ class Affidavit {
 
     final vd = DateTime.tryParse(values['date'] ?? '');
     final day = vd == null ? '_______' : '${vd.day}';
-    final monthYear = vd == null ? '____________' : '${_months[vd.month - 1]} ${vd.year}';
+    final monthYear = vd == null
+        ? '____________'
+        : '${_months[vd.month - 1]} ${vd.year}';
     final spec = AffidavitSpec(
       letter: letter,
       annexure: annexure,
@@ -326,8 +575,7 @@ class Affidavit {
       verification:
           'Verified at ${g('place')} on this $day day of $monthYear that the contents of this affidavit '
           'are true and correct to the best of my knowledge and belief, and nothing material has been concealed therefrom.',
-      footer:
-          'This affidavit may be signed and attested in the presence of a Judicial Magistrate or Executive Magistrate/Notary Public',
+      footer: 'This affidavit may be signed and attested in the presence of a Judicial Magistrate or Executive Magistrate/Notary Public',
       filename: 'Aadhaar_Name_Affidavit_Annexure_$letter.pdf',
       nonEnglish: nonEnglish,
     );
@@ -336,11 +584,13 @@ class Affidavit {
 
   /// Date-of-birth forms: I / IA update affidavit, II / IIA operator-error self-declaration,
   /// III / IIIA reactivation affidavit.
-  static AffidavitSpec buildDob(String letter,
-      {required DateTime oldDob,
-      required DateTime newDob,
-      required bool updatedBefore,
-      Map<String, String> values = const {}}) {
+  static AffidavitSpec buildDob(
+    String letter, {
+    required DateTime oldDob,
+    required DateTime newDob,
+    required bool updatedBefore,
+    Map<String, String> values = const {},
+  }) {
     var nonEnglish = false;
     String v(String s) {
       final c = _clean(s);
@@ -352,15 +602,22 @@ class Affidavit {
       return c;
     }
 
-    String g(String k) => v(_capKeys.contains(k) ? (values[k] ?? '').toUpperCase() : (values[k] ?? ''));
+    String g(String k) => v(
+      _capKeys.contains(k)
+          ? (values[k] ?? '').toUpperCase()
+          : (values[k] ?? ''),
+    );
     const l = _line;
     final o = _dmy(oldDob), n = _dmy(newDob);
     final child = letter.endsWith('A');
     final base = child ? letter.substring(0, letter.length - 1) : letter;
-    final rel = const ['S/o', 'D/o', 'W/o'].contains(values['rel']) ? values['rel']! : 'S/D/W/o';
+    final rel = const ['S/o', 'D/o', 'W/o'].contains(values['rel'])
+        ? values['rel']!
+        : 'S/D/W/o';
     final opening =
         'I, ${g('name')} $rel ${g('relName')}, resident of ${g('addr')} holding Aadhaar number ${_aadhaar(values['aadhaar'])}, do hereby solemnly affirm and declare as under:-';
-    const stampPlain = '(To be printed on non-judicial stamp paper of minimum value of Rs. 10)';
+    const stampPlain =
+        '(To be printed on non-judicial stamp paper of minimum value of Rs. 10)';
     const attest =
         'This affidavit may be signed and attested in presence of a Judicial Magistrate or Executive Magistrate/Notary Public';
 
@@ -378,15 +635,18 @@ class Affidavit {
     const declare2 =
         'I hereby declare that all the information mentioned above is true to the best of my knowledge. In case of any discrepancies if arises, the undersigned will be held responsible.';
     final who = child ? 'my child/ward' : 'I';
-    final fraudNote = 'fraudulent/false/forged/non-genuine or $who was not entitled for the said document';
-    final docDate = _iso(values['docDate']).isEmpty ? l : _iso(values['docDate']);
+    final fraudNote =
+        'fraudulent/false/forged/non-genuine or $who was not entitled for the said document';
+    final docDate = _iso(values['docDate']).isEmpty
+        ? l
+        : _iso(values['docDate']);
     final earlier =
         '${g('docName')}, bearing number ${g('docNo')}, dated $docDate';
     final lostText = values['lost'] == 'lost'
         ? 'That I do not have possession of earlier submitted proof of date of birth document.'
         : (values['lost'] == 'invalid'
-            ? 'That the document then submitted is no longer a valid proof of date of birth.'
-            : 'That I do not have possession of earlier submitted proof of date of birth document/ the document then submitted is no longer a valid proof of date of birth. (choose applicable)');
+              ? 'That the document then submitted is no longer a valid proof of date of birth.'
+              : 'That I do not have possession of earlier submitted proof of date of birth document/ the document then submitted is no longer a valid proof of date of birth. (choose applicable)');
 
     late final String title, annexure, sign;
     late final List<String> subtitle, roman, tail;
@@ -394,11 +654,15 @@ class Affidavit {
 
     if (base == 'I') {
       title = 'Affidavit for date of birth updation';
-      subtitle = ['(Applicable for cases where the DoB is verified in Aadhaar.)'];
+      subtitle = [
+        '(Applicable for cases where the DoB is verified in Aadhaar.)',
+      ];
       sign = child
           ? 'Name & Signature of Parent /Guardian of Minor (Deponent)'
           : 'Name & Signature of Resident (Deponent)';
-      annexure = child ? 'Annexure IA (for children)' : 'Annexure I (for adults)';
+      annexure = child
+          ? 'Annexure IA (for children)'
+          : 'Annexure I (for adults)';
       roman = child
           ? [
               resident,
@@ -427,8 +691,12 @@ class Affidavit {
       title = 'Self-Declaration requesting DoB update for correcting operator error / typographical mistake';
       subtitle = [];
       footer = '';
-      sign = child ? 'Name & Signature of Parent /Guardian of Minor' : 'Name & Signature of Resident';
-      annexure = child ? 'Annexure IIA (for children)' : 'Annexure II (for adults)';
+      sign = child
+          ? 'Name & Signature of Parent /Guardian of Minor'
+          : 'Name & Signature of Resident';
+      annexure = child
+          ? 'Annexure IIA (for children)'
+          : 'Annexure II (for adults)';
       roman = child
           ? [
               resident,
@@ -456,8 +724,12 @@ class Affidavit {
       sign = child
           ? 'Name & Signature of Parent /Guardian of Minor (Deponent)'
           : 'Name & Signature of Resident (Deponent)';
-      annexure = child ? 'Annexure IIIA (for children)' : 'Annexure III (for adults)';
-      final reactNo = child ? _aadhaar(values['minorAadhaar']) : _aadhaar(values['aadhaar']);
+      annexure = child
+          ? 'Annexure IIIA (for children)'
+          : 'Annexure III (for adults)';
+      final reactNo = child
+          ? _aadhaar(values['minorAadhaar'])
+          : _aadhaar(values['aadhaar']);
       roman = child
           ? [
               resident,
