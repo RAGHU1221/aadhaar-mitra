@@ -7,6 +7,7 @@ import 'documents_screen.dart';
 import 'query_engine.dart';
 import 'mis_screen.dart';
 import 'query_screen.dart';
+import 'reject_screen.dart';
 import 'splash.dart';
 import 'ui.dart';
 
@@ -125,14 +126,22 @@ class _ShellState extends State<Shell> {
     ['Find center', 'மையம் தேடு'],
     ['Ask a query', 'கேள்விகள்'],
     ['MIS', 'MIS'],
+    ['Rejected update', 'நிராகரிக்கப்பட்ட மாற்றம்'],
   ];
-  static const _navEn = ['Documents', 'Centers', 'Ask', 'MIS'];
-  static const _navTa = ['ஆவணங்கள்', 'மையங்கள்', 'கேள்வி', 'MIS'];
+  static const _navEn = ['Documents', 'Centers', 'Ask', 'MIS', 'Rejected'];
+  static const _navTa = [
+    'ஆவணங்கள்',
+    'மையங்கள்',
+    'கேள்வி',
+    'MIS',
+    'நிராகரிப்பு',
+  ];
   static const _icons = [
     Icons.fact_check,
     Icons.location_on,
     Icons.question_answer,
     Icons.bar_chart,
+    Icons.report_problem,
   ];
 
   @override
@@ -158,6 +167,7 @@ class _ShellState extends State<Shell> {
       CentersScreen(widget.book, _ta),
       QueryScreen(widget.engine, widget.book, _ta),
       MisScreen(_ta),
+      RejectScreen(_ta),
     ];
     return PopScope(
       // Back button: first return to the Documents tab, then leave the app.
