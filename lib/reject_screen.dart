@@ -41,7 +41,7 @@ class _RejectScreenState extends State<RejectScreen> {
   Future<void> _openUidai() async {
     try {
       await launchUrl(
-        Uri.parse('https://myaadhaar.uidai.gov.in'),
+        Uri.parse('https://myaadhaar.uidai.gov.in/CheckAadhaarStatus'),
         mode: LaunchMode.externalApplication,
       );
     } catch (_) {
@@ -162,7 +162,12 @@ class _RejectScreenState extends State<RejectScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _title(_t('Update was rejected?', 'மாற்றம் நிராகரிக்கப்பட்டதா?')),
+              _title(
+                _t(
+                  'Enrolment / update rejected?',
+                  'ஆதார் பதிவு / மாற்றம் நிராகரிக்கப்பட்டதா?',
+                ),
+              ),
               const SizedBox(height: 4),
               for (var i = 0; i < rejectSteps.length; i++)
                 _bullet('${i + 1}. ${rejectSteps[i][_ta ? 1 : 0]}'),
